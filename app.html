@@ -6,15 +6,48 @@
     <meta name="theme-color" content="#05080c">
     <title>GuyPay Wallet App</title>
     <link rel="stylesheet" href="style.css">
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
-    <div class="app">
+    <!-- ========================================== -->
+    <!-- 0. AUTHENTICATION SCREEN (Login / Signup)  -->
+    <!-- ========================================== -->
+    <div id="auth-screen" class="page-view active" style="padding-top: 50px;">
+        <div class="header-text">
+            <h1 style="font-size: 32px;">Welcome to GuyPay</h1>
+            <p>Your all-in-one crypto & digital wallet.</p>
+        </div>
+
+        <div class="task-card" style="padding: 20px;">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="auth-email" placeholder="e.g. abubakar@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="auth-password" placeholder="Enter a strong password">
+            </div>
+
+            <button id="btn-login" class="full-action-btn" style="margin-top: 10px;">LOG IN</button>
+            <button id="btn-signup" class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);">CREATE NEW ACCOUNT</button>
+        </div>
+        
+        <p style="text-align: center; margin-top: 20px; font-size: 11px; color: var(--muted);">
+            By continuing, you agree to GuyPay's Terms of Service.
+        </p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- MAIN APP (Hidden until logged in)          -->
+    <!-- ========================================== -->
+    <div class="app" id="main-app" style="display: none;">
         <!-- 1. HOME SCREEN -->
         <main class="page-view active" id="home-screen">
             <div class="header-text">
                 <h1>GuyPay Wallet</h1>
-                <p>Welcome back, Abubakar</p>
+                <p id="user-email-display">Welcome back!</p>
             </div>
 
             <!-- Balance Card -->
@@ -161,8 +194,8 @@
             <div class="full-page-header">👤 PROFILE</div>
             <div class="profile-header-card">
                 <div class="profile-avatar">👤</div>
-                <div class="profile-name">Abubakar</div>
-                <div class="profile-username">@abubakar_guypay</div>
+                <div class="profile-name" id="profile-name">User</div>
+                <div class="profile-username" id="profile-email">@email</div>
                 <div class="profile-id">ID: 8839201</div>
             </div>
             
@@ -174,7 +207,7 @@
                 <div class="profile-menu-left"><span class="profile-menu-icon">💬</span><span class="profile-menu-title">Chat Support</span></div>
                 <span class="profile-menu-arrow">›</span>
             </div>
-            <div class="profile-menu-item" style="border-color:rgba(248,113,113,.3);">
+            <div class="profile-menu-item" onclick="handleLogout()" style="border-color:rgba(248,113,113,.3);">
                 <div class="profile-menu-left"><span class="profile-menu-icon">🚪</span><span class="profile-menu-title" style="color:var(--red);">Log Out</span></div>
                 <span class="profile-menu-arrow" style="color:var(--red);">›</span>
             </div>
@@ -182,7 +215,7 @@
     </div>
 
     <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" id="bottom-nav" style="display: none;">
         <button class="nav-item active" onclick="showScreen('home-screen', this)"><span class="nav-icon">🏠</span>Home</button>
         <button class="nav-item" onclick="showScreen('airtime-screen', this)"><span class="nav-icon">📱</span>Airtime</button>
         <button class="nav-item" onclick="showScreen('history-screen', this)"><span class="nav-icon">🕒</span>History</button>
