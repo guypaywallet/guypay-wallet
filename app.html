@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05080c">
+    <title>GuyPay Wallet App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <!-- 1. HOME SCREEN -->
+        <main class="page-view active" id="home-screen">
+            <div class="header-text">
+                <h1>GuyPay Wallet</h1>
+                <p>Welcome back, Abubakar</p>
+            </div>
+
+            <!-- Balance Card -->
+            <div class="balance-card">
+                <div class="balance-dot"></div>
+                <div class="balance-label">TOTAL BALANCE</div>
+                <div class="balance-row">
+                    <div class="balance-value" id="naira-balance">0.00</div>
+                    <div class="balance-token">NGN</div>
+                </div>
+                <button id="btn-deposit" class="start-mining-btn" style="margin-top: 15px;">+ ADD MONEY</button>
+            </div>
+
+            <!-- Services Grid -->
+            <div class="full-page-header" style="margin-top: 25px;">⚡ SERVICES</div>
+            <div class="interactive-grid">
+                <button class="action-tile" onclick="showScreen('buy-screen')">
+                    <div class="action-tile-icon">₿</div>
+                    <div>
+                        <div class="action-tile-title">Buy Crypto</div>
+                        <div class="action-tile-sub">Instant USDT/BTC</div>
+                    </div>
+                </button>
+                <button class="action-tile" onclick="showScreen('airtime-screen')">
+                    <div class="action-tile-icon">📱</div>
+                    <div>
+                        <div class="action-tile-title">Airtime</div>
+                        <div class="action-tile-sub">MTN, Airtel, Glo</div>
+                    </div>
+                </button>
+                <button class="action-tile" onclick="showScreen('data-screen')">
+                    <div class="action-tile-icon">🌐</div>
+                    <div>
+                        <div class="action-tile-title">Data</div>
+                        <div class="action-tile-sub">SME & Corporate</div>
+                    </div>
+                </button>
+                <button class="action-tile" onclick="showScreen('history-screen')">
+                    <div class="action-tile-icon">🧾</div>
+                    <div>
+                        <div class="action-tile-title">History</div>
+                        <div class="action-tile-sub">View receipts</div>
+                    </div>
+                </button>
+            </div>
+        </main>
+
+        <!-- 2. BUY CRYPTO SCREEN -->
+        <main class="page-view" id="buy-screen">
+            <div class="full-page-header">₿ BUY CRYPTO</div>
+            <div class="full-page-sub">Send crypto directly to your external wallet.</div>
+            
+            <div class="form-group">
+                <label>Select Asset</label>
+                <select id="crypto-asset">
+                    <option value="USDT">USDT (BEP20)</option>
+                    <option value="BTC">Bitcoin (BTC)</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Amount in Naira (₦)</label>
+                <input type="number" id="amount-ngn" placeholder="e.g. 5000">
+            </div>
+            <div class="form-group">
+                <label>External Wallet Address</label>
+                <input type="text" id="wallet-address" placeholder="Paste Trust Wallet address">
+            </div>
+            <div class="form-group">
+                <label>Transaction PIN</label>
+                <input type="password" id="tx-pin" placeholder="Enter 4-digit PIN" maxlength="4">
+            </div>
+
+            <button id="btn-buy-crypto" class="full-action-btn">PURCHASE CRYPTO</button>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+        </main>
+
+        <!-- 3. AIRTIME SCREEN -->
+        <main class="page-view" id="airtime-screen">
+            <div class="full-page-header">📱 BUY AIRTIME</div>
+            <div class="form-group">
+                <label>Select Network</label>
+                <select><option>MTN</option><option>Airtel</option><option>Glo</option><option>9Mobile</option></select>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="08012345678">
+            </div>
+            <div class="form-group">
+                <label>Amount (₦)</label>
+                <input type="number" placeholder="e.g. 500">
+            </div>
+            <button class="full-action-btn">BUY AIRTIME</button>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+        </main>
+
+        <!-- 4. DATA SCREEN -->
+        <main class="page-view" id="data-screen">
+            <div class="full-page-header">🌐 BUY DATA</div>
+            <div class="form-group">
+                <label>Select Network</label>
+                <select><option>MTN</option><option>Airtel</option><option>Glo</option><option>9Mobile</option></select>
+            </div>
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="08012345678">
+            </div>
+            <div class="form-group">
+                <label>Select Plan</label>
+                <select><option>1GB - ₦300 (30 Days)</option><option>2GB - ₦600 (30 Days)</option></select>
+            </div>
+            <button class="full-action-btn">BUY DATA</button>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+        </main>
+
+        <!-- 5. DEPOSIT SCREEN -->
+        <main class="page-view" id="deposit-screen">
+            <div class="full-page-header">💰 FUND WALLET</div>
+            <div class="full-page-sub">Send money to this virtual account to fund your GuyPay Wallet.</div>
+            <div class="task-card" style="padding: 20px;">
+                <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Bank Name</p>
+                <p style="font-weight: 900; font-size: 16px; margin-bottom: 15px;">Monnify (9PSB)</p>
+                
+                <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Account Number</p>
+                <p style="font-weight: 900; font-size: 24px; color: var(--cyan); margin-bottom: 15px;">Loading...</p>
+                
+                <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Account Name</p>
+                <p style="font-weight: 900; font-size: 16px;">GuyPay / Abubakar</p>
+            </div>
+            <button onclick="showScreen('home-screen')" class="full-action-btn">I HAVE SENT THE MONEY</button>
+        </main>
+
+        <!-- 6. HISTORY SCREEN -->
+        <main class="page-view" id="history-screen">
+            <div class="full-page-header">🕒 HISTORY</div>
+            <div class="task-card" style="padding: 30px; text-align: center;">
+                <div style="font-size: 30px; margin-bottom: 10px;">🧾</div>
+                <div style="font-weight: 900;">No Transactions Yet</div>
+                <div style="font-size: 12px; color: var(--muted); margin-top: 5px;">Your transaction history will appear here.</div>
+            </div>
+        </main>
+
+        <!-- 7. PROFILE SCREEN -->
+        <main class="page-view" id="profile-screen">
+            <div class="full-page-header">👤 PROFILE</div>
+            <div class="profile-header-card">
+                <div class="profile-avatar">👤</div>
+                <div class="profile-name">Abubakar</div>
+                <div class="profile-username">@abubakar_guypay</div>
+                <div class="profile-id">ID: 8839201</div>
+            </div>
+            
+            <div class="profile-menu-item">
+                <div class="profile-menu-left"><span class="profile-menu-icon">🔒</span><span class="profile-menu-title">Change Transaction PIN</span></div>
+                <span class="profile-menu-arrow">›</span>
+            </div>
+            <div class="profile-menu-item">
+                <div class="profile-menu-left"><span class="profile-menu-icon">💬</span><span class="profile-menu-title">Chat Support</span></div>
+                <span class="profile-menu-arrow">›</span>
+            </div>
+            <div class="profile-menu-item" style="border-color:rgba(248,113,113,.3);">
+                <div class="profile-menu-left"><span class="profile-menu-icon">🚪</span><span class="profile-menu-title" style="color:var(--red);">Log Out</span></div>
+                <span class="profile-menu-arrow" style="color:var(--red);">›</span>
+            </div>
+        </main>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showScreen('home-screen', this)"><span class="nav-icon">🏠</span>Home</button>
+        <button class="nav-item" onclick="showScreen('airtime-screen', this)"><span class="nav-icon">📱</span>Airtime</button>
+        <button class="nav-item" onclick="showScreen('history-screen', this)"><span class="nav-icon">🕒</span>History</button>
+        <button class="nav-item" onclick="showScreen('profile-screen', this)"><span class="nav-icon">👤</span>Profile</button>
+    </nav>
+
+    <script src="app.js"></script>
+</body>
+</html>
