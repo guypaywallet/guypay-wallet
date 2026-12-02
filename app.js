@@ -19,49 +19,107 @@ document.getElementById('btn-deposit').addEventListener('click', () => {
     showScreen('deposit-screen');
 });
 
-// 3. Handle the Buy Crypto Button (Backend Connection)
+// ==========================================
+// SUPABASE AUTHENTICATION LOGIC
+// ==========================================
+
+// ⚠️ REPLACE THESE WITH YOUR ACTUAL SUPABASE URL AND KEY LATER
+const SUPABASE_URL = "YOUR_SUPABASE_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Check if user is already logged in when they open the app
+async function checkUserSession() {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session) {
+        // User is logged in
+        showMainApp(session.user.email);
+    } else {
+        // User is NOT logged in
+        showAuthScreen();
+    }
+}
+
+function showMainApp(email) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+    document.getElementById('bottom-nav').style.display = 'grid';
+    
+    // Update UI with user's email
+    document.getElementById('user-email-display').innerText = email;
+    document.getElementById('profile-email').innerText = "@" + email.split('@')[0];
+}
+
+function showAuthScreen() {
+    document.getElementById('auth-screen').style.display = 'block';
+    document.getElementById('main-app').style.display = 'none';
+    document.getElementById('bottom-nav').style.display = 'none';
+}
+
+// Login Button
+document.getElementById('btn-login').addEventListener('click', async () => {
+    const email = document.getElementById('auth-email').value;
+    const password = document.getElementById('auth-password').value;
+    const btn = document.getElementById('btn-login');
+
+    if (!email || !password) return alert("Please enter email and password");
+
+    btn.innerText = "LOGGING IN...";
+    btn.disabled = true;
+
+    const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password,
+    });
+
+    if (error) {
+        alert("Login failed: " + error.message);
+    } else {
+        showMainApp(data.user.email);
+    }
+
+    btn.innerText = "LOG IN";
+    btn.disabled = false;
+});
+
+// Signup Button
+document.getElementById('btn-signup').addEventListener('click', async () => {
+    const email = document.getElementById('auth-email').value;
+    const password = document.getElementById('auth-password').value;
+    const btn = document.getElementById('btn-signup');
+
+    if (!email || !password) return alert("Please enter email and password");
+
+    btn.innerText = "CREATING ACCOUNT...";
+    btn.disabled = true;
+
+    const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+    });
+
+    if (error) {
+        alert("Signup failed: " + error.message);
+    } else {
+        alert("Account created! You can now log in (or you might be logged in automatically).");
+        if (data.session) showMainApp(data.user.email);
+    }
+
+    btn.innerText = "CREATE NEW ACCOUNT";
+    btn.disabled = false;
+});
+
+// Logout Button
+async function handleLogout() {
+    await supabase.auth.signOut();
+    showAuthScreen();
+}
+
+// Run the session check when the page loads
+checkUserSession();
+
+
+// 3. Handle the Buy Crypto Button (Placeholder for now)
 document.getElementById('btn-buy-crypto').addEventListener('click', async () => {
-    const asset = document.getElementById('crypto-asset').value;
-    const amountNGN = document.getElementById('amount-ngn').value;
-    const walletAddress = document.getElementById('wallet-address').value;
-    const pin = document.getElementById('tx-pin').value;
-
-    if (!amountNGN || !walletAddress || !pin) {
-        alert("Please fill all fields!");
-        return;
-    }
-
-    const buyBtn = document.getElementById('btn-buy-crypto');
-    buyBtn.innerText = "PROCESSING...";
-    buyBtn.disabled = true;
-
-    try {
-        // This URL will change when we set up Supabase
-        const response = await fetch('http://localhost:5000/api/buy-crypto', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                userId: "test-user-123", 
-                asset: asset,
-                amountNGN: Number(amountNGN),
-                walletAddress: walletAddress,
-                pin: pin
-            })
-        });
-
-        const data = await response.json();
-
-        if (response.ok) {
-            alert("Success! Crypto sent to your wallet.");
-            showScreen('home-screen');
-        } else {
-            alert("Error: " + data.error);
-        }
-
-    } catch (error) {
-        alert("Network error. Make sure your backend is running.");
-    } finally {
-        buyBtn.innerText = "PURCHASE CRYPTO";
-        buyBtn.disabled = false;
-    }
+    alert("Backend not connected yet! We will connect this to Quidax soon.");
 });
