@@ -4,8 +4,8 @@
     --border: #1b2636;
     --text: #f1f5f9;
     --muted: #8899a6;
-    --cyan: #22c55e; /* Electric Green for GuyPay */
-    --blue: #059669; /* Dark Green */
+    --cyan: #38bdf8; /* Exact Fidexa Cyan */
+    --blue: #0284c7; /* Exact Fidexa Blue */
     --yellow: #facc15;
     --red: #f87171;
     --green: #4ade80;
@@ -35,8 +35,8 @@ input, select { font: inherit; }
 /* Balance Card */
 .balance-card {
     background: linear-gradient(145deg, #0d1520, #080d14);
-    border: 1px solid var(--border); border-radius: 18px; padding: 20px;
-    position: relative;
+    border: 1px solid #1b2636; border-radius: 18px; padding: 18px;
+    position: relative; margin-bottom: 18px;
 }
 .balance-dot {
     position: absolute; top: 18px; right: 18px; width: 8px; height: 8px;
@@ -51,12 +51,12 @@ input, select { font: inherit; }
 .interactive-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .action-tile {
     background: rgba(10,16,24,.9); border: 1px solid var(--border);
-    border-radius: 14px; padding: 15px; display: flex; align-items: center;
+    border-radius: 14px; padding: 12px; display: flex; align-items: center;
     gap: 10px; text-align: left; box-shadow: 0 4px 15px rgba(0,0,0,.2);
     transition: all .3s; width: 100%;
 }
 .action-tile-icon { font-size: 22px; }
-.action-tile-title { font-size: 12px; font-weight: 800; color: #fff; }
+.action-tile-title { font-size: 11px; font-weight: 800; color: #fff; letter-spacing: .3px; }
 .action-tile-sub { font-size: 9px; color: var(--muted); margin-top: 2px; font-weight: 600; }
 
 /* Forms */
@@ -70,14 +70,14 @@ input, select { font: inherit; }
 .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--cyan); }
 
 /* Headers */
-.full-page-header { font-size: 20px; font-weight: 900; color: var(--cyan); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
-.full-page-sub { font-size: 12px; color: var(--muted); margin-bottom: 20px; line-height: 1.5; font-weight: 700; }
+.full-page-header { font-size: 22px; font-weight: 900; color: var(--cyan); letter-spacing: 1px; margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+.full-page-sub { font-size: 14px; color: var(--muted); margin-bottom: 24px; line-height: 1.5; font-weight: 700; }
 
 /* Buttons */
 .start-mining-btn, .full-action-btn {
-    width: 100%; background: linear-gradient(90deg, var(--blue), var(--cyan));
-    border-radius: 14px; padding: 16px; color: #fff; font-size: 14px;
-    font-weight: 900; letter-spacing: .5px; box-shadow: 0 4px 20px rgba(34,197,94,.3);
+    width: 100%; background: linear-gradient(90deg, #0284c7, #38bdf8);
+    border: 0; border-radius: 14px; padding: 16px; color: #fff; font-size: 14px;
+    font-weight: 800; letter-spacing: 1px; box-shadow: 0 4px 20px rgba(56,189,248,.3);
 }
 .prompt-btn-cancel {
     background: #111b27; border: 1px solid #223247; border-radius: 14px;
@@ -85,11 +85,11 @@ input, select { font: inherit; }
 }
 
 /* Task/Info Cards */
-.task-card { background: linear-gradient(145deg,#0d1520,#080d14); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.task-card { background: linear-gradient(145deg,#0d1520,#080d14); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 14px; }
 
 /* Profile Menu */
 .profile-header-card { background: linear-gradient(145deg,#0d1520,#080d14); border: 1px solid var(--border); border-radius: 20px; padding: 20px; text-align: center; margin-bottom: 18px; }
-.profile-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg,var(--blue),var(--cyan)); margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; font-size: 30px; border: 2px solid rgba(255,255,255,.1); }
+.profile-avatar { width: 70px; height: 70px; border-radius: 50%; background: linear-gradient(135deg,#0284c7,#38bdf8); margin: 0 auto 12px auto; display: flex; align-items: center; justify-content: center; font-size: 30px; border: 2px solid rgba(255,255,255,.1); }
 .profile-name { font-size: 18px; font-weight: 900; color: #fff; }
 .profile-username { font-size: 12px; color: var(--cyan); font-weight: 800; margin-top: 4px; }
 .profile-id { font-size: 10px; color: var(--muted); font-weight: 700; margin-top: 4px; }
@@ -119,10 +119,9 @@ input, select { font: inherit; }
 .hero-content h1 { font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 15px; }
 .hero-content .highlight { color: var(--cyan); }
 .hero-content p { color: var(--muted); font-size: 15px; line-height: 1.6; margin-bottom: 25px; }
-.hero-btn { display: inline-block; background: linear-gradient(90deg, var(--blue), var(--cyan)); color: #fff; text-decoration: none; padding: 16px 30px; border-radius: 14px; font-size: 16px; font-weight: 900; box-shadow: 0 4px 20px rgba(34,197,94,.4); margin-bottom: 20px; }
+.hero-btn { display: inline-block; background: linear-gradient(90deg, #0284c7, #38bdf8); color: #fff; text-decoration: none; padding: 16px 30px; border-radius: 14px; font-size: 16px; font-weight: 900; box-shadow: 0 4px 20px rgba(56,189,248,.4); margin-bottom: 20px; }
 .hero-btn:active { transform: scale(0.98); }
 .trust-badges { display: flex; justify-content: center; gap: 15px; font-size: 10px; color: var(--muted); font-weight: 700; }
-.hero-image img { width: 100%; max-width: 300px; border-radius: 20px; margin-top: 30px; border: 2px solid var(--border); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
 .features-section { padding: 40px 20px; max-width: 480px; margin: 0 auto; }
 .features-section h2 { text-align: center; font-size: 24px; margin-bottom: 25px; color: #fff; }
 .feature-grid { display: flex; flex-direction: column; gap: 15px; }
