@@ -8,14 +8,24 @@
 </head>
 <body class="landing-body">
 
+    <!-- HEADER / NAVIGATION -->
+    <header class="landing-header">
+        <div class="logo">GuyPay <span>Wallet</span></div>
+        <div class="header-buttons">
+            <a href="app.html" class="btn-login">Log In</a>
+            <a href="app.html" class="btn-register">Register</a>
+        </div>
+    </header>
+
     <!-- HERO SECTION -->
     <section class="hero-section">
         <div class="hero-content">
             <h1>Your All-in-One <span class="highlight">Crypto & Digital</span> Wallet.</h1>
             <p>The fastest way to buy USDT, top up airtime, and get data in Nigeria. Safe, instant, and built for you.</p>
             
-            <!-- Button to open the app -->
-            <a href="app.html" class="hero-btn">Launch GuyPay App 🚀</a>
+            <div class="hero-actions">
+                <a href="app.html" class="hero-btn">Create Free Account</a>
+            </div>
             
             <div class="trust-badges">
                 <span>✅ 24/7 Support</span>
@@ -25,27 +35,56 @@
         </div>
     </section>
 
-    <!-- FEATURES SECTION -->
+    <!-- LIVE CRYPTO PRICES SECTION -->
     <section class="features-section">
-        <h2>Why Choose GuyPay Wallet?</h2>
-        
+        <h2>Live Market Prices</h2>
+        <div class="crypto-list" id="crypto-prices">
+            <!-- Live prices will be loaded here by JavaScript -->
+            <div class="loading-text">Loading live prices...</div>
+        </div>
+    </section>
+
+    <!-- NETWORKS SECTION -->
+    <section class="features-section">
+        <h2>Top Up Any Network</h2>
+        <div class="network-grid">
+            <div class="network-card">
+                <div class="network-logo" style="color: #ffcc00;">MTN</div>
+                <p>Instant Data & Airtime</p>
+            </div>
+            <div class="network-card">
+                <div class="network-logo" style="color: #ff0000;">Airtel</div>
+                <p>Instant Data & Airtime</p>
+            </div>
+            <div class="network-card">
+                <div class="network-logo" style="color: #00b300;">Glo</div>
+                <p>Instant Data & Airtime</p>
+            </div>
+            <div class="network-card">
+                <div class="network-logo" style="color: #006600;">9Mobile</div>
+                <p>Instant Data & Airtime</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECURITY SECTION -->
+    <section class="features-section">
+        <h2>Why Trust GuyPay?</h2>
         <div class="feature-grid">
             <div class="feature-card">
-                <div class="feature-icon">₿</div>
-                <h3>Buy Crypto</h3>
-                <p>Buy USDT, BTC, and more directly to your Trust Wallet or Binance instantly.</p>
+                <div class="feature-icon">🛡️</div>
+                <h3>Bank-Level Security</h3>
+                <p>Your funds and data are protected with 256-bit encryption and secure virtual accounts.</p>
             </div>
-            
             <div class="feature-card">
-                <div class="feature-icon">📱</div>
-                <h3>Instant Airtime</h3>
-                <p>Top up MTN, Airtel, Glo, and 9Mobile at the best rates.</p>
+                <div class="feature-icon">⚡</div>
+                <h3>Instant Settlements</h3>
+                <p>We don't hold your crypto. Coins are sent directly to your external wallet instantly.</p>
             </div>
-            
             <div class="feature-card">
-                <div class="feature-icon">🌐</div>
-                <h3>Cheap Data</h3>
-                <p>Get high-speed SME and Corporate data plans for your phone.</p>
+                <div class="feature-icon">💬</div>
+                <h3>24/7 Human Support</h3>
+                <p>Our team is always online to help you with any transaction issues.</p>
             </div>
         </div>
     </section>
@@ -56,5 +95,52 @@
         <p>Built for the Nigerian Market.</p>
     </footer>
 
+    <!-- SCRIPT TO FETCH LIVE PRICES -->
+    <script>
+        async function fetchLivePrices() {
+            const container = document.getElementById('crypto-prices');
+            try {
+                // Using Binance's free public API for live prices
+                const res = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=["USDTBUSD","BNBUSDT","TRXUSDT","TONUSDT","ARBUSDT"]');
+                const data = await res.json();
+                
+                const coinData = [
+                    { name: 'USDT', symbol: 'USDT', color: '#26a17b' },
+                    { name: 'BNB', symbol: 'BNBUSDT', color: '#f3ba2f' },
+                    { name: 'TRX', symbol: 'TRXUSDT', color: '#ff060a' },
+                    { name: 'TON', symbol: 'TONUSDT', color: '#0088cc' },
+                    { name: 'ARB', symbol: 'ARBUSDT', color: '#28a0f0' }
+                ];
+
+                let html = '';
+                coinData.forEach(coin => {
+                    let priceData = data.find(d => d.symbol === coin.symbol);
+                    let price = priceData ? parseFloat(priceData.lastPrice).toFixed(2) : '---';
+                    let change = priceData ? parseFloat(priceData.priceChangePercent).toFixed(2) : '0.00';
+                    let isUp = change >= 0;
+                    
+                    html += `
+                        <div class="crypto-row">
+                            <div class="crypto-left">
+                                <div class="crypto-icon" style="background: ${coin.color}20; color: ${coin.color}; border: 1px solid ${coin.color}40;">${coin.name[0]}</div>
+                                <div>
+                                    <div class="crypto-name">${coin.name}</div>
+                                    <div class="crypto-sub">Crypto</div>
+                                </div>
+                            </div>
+                            <div class="crypto-right">
+                                <div class="crypto-price">$${price}</div>
+                                <div class="crypto-change ${isUp ? 'up' : 'down'}">${isUp ? '+' : ''}${change}%</div>
+                            </div>
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            } catch (e) {
+                container.innerHTML = '<div class="loading-text" style="color: var(--red);">Failed to load prices. Check connection.</div>';
+            }
+        }
+        fetchLivePrices();
+    </script>
 </body>
 </html>
