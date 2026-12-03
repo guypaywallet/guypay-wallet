@@ -14,18 +14,14 @@ function showScreen(screenId, btnElement) {
     if (app) app.scrollTop = 0;
 }
 
-// 2. Handle the Deposit Button
-document.getElementById('btn-deposit').addEventListener('click', () => {
-    showScreen('deposit-screen');
-});
-
 // ==========================================
 // SUPABASE AUTHENTICATION LOGIC
 // ==========================================
 
-// ⚠️ REPLACE THESE WITH YOUR ACTUAL SUPABASE URL AND KEY LATER
-const SUPABASE_URL = "YOUR_SUPABASE_URL";
-const SUPABASE_KEY = "YOUR_SUPABASE_ANON_KEY";
+// Your actual Supabase details
+const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF"; 
+
 const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 // Check if user is already logged in when they open the app
@@ -119,7 +115,13 @@ async function handleLogout() {
 checkUserSession();
 
 
-// 3. Handle the Buy Crypto Button (Placeholder for now)
+// ==========================================
+// APP FUNCTIONALITY (Deposit & Buy)
+// ==========================================
+document.getElementById('btn-deposit').addEventListener('click', () => {
+    showScreen('deposit-screen');
+});
+
 document.getElementById('btn-buy-crypto').addEventListener('click', async () => {
     alert("Backend not connected yet! We will connect this to Quidax soon.");
 });
