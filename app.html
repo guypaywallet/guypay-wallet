@@ -8,8 +8,6 @@
     <link rel="stylesheet" href="style.css">
     <!-- Load Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <!-- Force Cache Refresh -->
-    <script src="app.js?v=5" defer></script>
 </head>
 <body>
 
@@ -33,8 +31,7 @@
             <button class="full-action-btn" style="margin-top: 10px;" onclick="doLogin()">LOG IN</button>
             <button class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);" onclick="showScreen('register-screen')">CREATE NEW ACCOUNT</button>
             
-            <!-- Debug Status -->
-            <p id="login-status" style="text-align: center; font-size: 12px; color: yellow; margin-top: 10px;"></p>
+            <p id="login-status" style="text-align: center; font-size: 14px; font-weight: bold; color: yellow; margin-top: 15px;"></p>
         </div>
     </div>
 
@@ -62,8 +59,7 @@
             <button class="full-action-btn" style="margin-top: 10px;" onclick="doSignup()">CREATE ACCOUNT</button>
             <button class="prompt-btn-cancel" style="width:100%; margin-top:10px;" onclick="showScreen('auth-screen')">BACK TO LOGIN</button>
             
-            <!-- Debug Status -->
-            <p id="reg-status" style="text-align: center; font-size: 12px; color: yellow; margin-top: 10px;"></p>
+            <p id="reg-status" style="text-align: center; font-size: 14px; font-weight: bold; color: yellow; margin-top: 15px;"></p>
         </div>
     </div>
 
@@ -110,7 +106,6 @@
         <!-- OTHER SCREENS (Airtime, Data, Deposit, History, Profile) -->
         <main class="page-view" id="buy-screen">
             <div class="full-page-header">₿ BUY CRYPTO</div>
-            <div class="full-page-sub">Send crypto directly to your external wallet.</div>
             <div class="form-group"><label>Select Asset</label><select><option>USDT (BEP20)</option><option>BTC</option></select></div>
             <div class="form-group"><label>Amount in Naira (₦)</label><input type="number" placeholder="e.g. 5000"></div>
             <div class="form-group"><label>External Wallet Address</label><input type="text" placeholder="Paste Trust Wallet address"></div>
@@ -174,5 +169,107 @@
         <button class="nav-item" onclick="showScreen('profile-screen', this)"><span class="nav-icon">👤</span>Profile</button>
     </nav>
 
+    <!-- ALL JAVASCRIPT HERE -->
+    <script>
+        const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
+        const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF";
+        const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        function showScreen(screenId) {
+            document.querySelectorAll('.page-view').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+        }
+
+        function showMainApp(email) {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('register-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'block';
+            document.getElementById('bottom-nav').style.display = 'grid';
+            document.getElementById('user-email-display').innerText = email;
+            document.getElementById('profile-email').innerText = "@" + email.split('@')[0];
+        }
+
+        function showAuthScreen() {
+            document.getElementById('auth-screen').style.display = 'block';
+            document.getElementById('register-screen').style.display = 'none';
+            document.getElementById('main-app').style.display = 'none';
+            document.getElementById('bottom-nav').style.display = 'none';
+        }
+
+        // REGISTER
+        async function doSignup() {
+            const email = document.getElementById('reg-email').value;
+            const password = document.getElementById('reg-password').value;
+            const status = document.getElementById('reg-status');
+
+            if (!email || !password) {
+                status.style.color = "red";
+                status.innerText = "Please fill in all fields.";
+                return;
+            }
+
+            status.style.color = "yellow";
+            status.innerText = "Connecting to Supabase...";
+
+            try {
+                const { data, error } = await db.auth.signUp({ email, password });
+
+                if (error) {
+                    status.style.color = "red";
+                    status.innerText = "Error: " + error.message;
+                } else {
+                    status.style.color = "green";
+                    status.innerText = "Success! Logging you in...";
+                    setTimeout(() => showMainApp(data.user.email), 1000);
+                }
+            } catch (err) {
+                status.style.color = "red";
+                status.innerText = "System Error: " + err.message;
+            }
+        }
+
+        // LOGIN
+        async function doLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+            const status = document.getElementById('login-status');
+
+            if (!email || !password) {
+                status.style.color = "red";
+                status.innerText = "Please fill in all fields.";
+                return;
+            }
+
+            status.style.color = "yellow";
+            status.innerText = "Checking credentials...";
+
+            try {
+                const { data, error } = await db.auth.signInWithPassword({ email, password });
+
+                if (error) {
+                    status.style.color = "red";
+                    status.innerText = "Error: " + error.message;
+                } else {
+                    status.style.color = "green";
+                    status.innerText = "Success!";
+                    setTimeout(() => showMainApp(data.user.email), 500);
+                }
+            } catch (err) {
+                status.style.color = "red";
+                status.innerText = "System Error: " + err.message;
+            }
+        }
+
+        async function handleLogout() {
+            await db.auth.signOut();
+            showAuthScreen();
+        }
+
+        // CHECK SESSION ON LOAD
+        db.auth.getSession().then(({ data: { session } }) => {
+            if (session) showMainApp(session.user.email);
+            else showAuthScreen();
+        });
+    </script>
 </body>
 </html>
