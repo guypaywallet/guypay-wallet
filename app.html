@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,210 @@
     <title>GuyPay Wallet App</title>
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <style>
+        /* GUYPAY BUY CRYPTO */
+        .crypto-intro {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.6;
+            margin: 5px 0 18px;
+        }
+
+        .crypto-price-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin: 15px 0 10px;
+        }
+
+        .crypto-price-header h3 {
+            font-size: 15px;
+            margin: 0;
+        }
+
+        .crypto-refresh {
+            font-size: 11px;
+            color: var(--cyan);
+        }
+
+        .crypto-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .crypto-card {
+            background: #0a1018;
+            border: 1px solid #1b2636;
+            border-radius: 13px;
+            padding: 13px 10px;
+            color: #f1f5f9;
+            text-align: left;
+            min-width: 0;
+            cursor: pointer;
+            transition: border-color .2s, background .2s;
+        }
+
+        .crypto-card.selected {
+            border: 1px solid #38bdf8;
+            background: rgba(56,189,248,.09);
+        }
+
+        .crypto-card-top {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin-bottom: 12px;
+        }
+
+        .crypto-logo {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: #111a26;
+            flex-shrink: 0;
+        }
+
+        .crypto-symbol {
+            font-size: 14px;
+            font-weight: 900;
+        }
+
+        .crypto-name {
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 2px;
+        }
+
+        .crypto-price {
+            font-size: 13px;
+            font-weight: 800;
+            overflow-wrap: anywhere;
+        }
+
+        .crypto-price-label {
+            font-size: 10px;
+            color: #94a3b8;
+            margin-top: 4px;
+        }
+
+        .crypto-selected-panel {
+            background: #0a1018;
+            border: 1px solid #1b2636;
+            border-radius: 15px;
+            padding: 16px;
+            margin: 15px 0;
+        }
+
+        .crypto-selected-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .crypto-selected-top img {
+            width: 43px;
+            height: 43px;
+            border-radius: 50%;
+            object-fit: contain;
+            background: #111a26;
+        }
+
+        .crypto-selected-name {
+            font-size: 16px;
+            font-weight: 900;
+        }
+
+        .crypto-selected-network {
+            color: #94a3b8;
+            font-size: 12px;
+            margin-top: 3px;
+        }
+
+        .crypto-market-price {
+            color: #38bdf8;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .crypto-note {
+            background: rgba(56,189,248,.07);
+            border: 1px solid rgba(56,189,248,.2);
+            border-radius: 11px;
+            padding: 12px;
+            color: #cbd5e1;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 14px 0;
+        }
+
+        .crypto-warning {
+            background: rgba(250,204,21,.07);
+            border: 1px solid rgba(250,204,21,.25);
+            border-radius: 11px;
+            padding: 12px;
+            color: #fde68a;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 14px 0;
+        }
+
+        .crypto-estimate {
+            display: none;
+            background: #0a1018;
+            border: 1px solid #38bdf8;
+            border-radius: 13px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .crypto-estimate-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 9px 0;
+            font-size: 13px;
+        }
+
+        .crypto-estimate-row strong {
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .crypto-estimate-total {
+            color: #38bdf8;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .crypto-small {
+            color: #94a3b8;
+            font-size: 11px;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+
+        .crypto-loading {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .crypto-address {
+            word-break: break-all;
+        }
+
+        .crypto-disabled-btn {
+            opacity: .65;
+            cursor: not-allowed;
+        }
+    </style>
 </head>
+
 <body>
 
     <!-- LOGIN SCREEN -->
@@ -43,7 +245,7 @@
     <div id="register-screen" class="page-view" style="padding-top:50px;">
         <div class="header-text">
             <h1 style="font-size:32px;">Create Account</h1>
-            <p>Join GuyPay and start trading today.</p>
+            <p>Join GuyPay and start using your wallet.</p>
         </div>
 
         <div class="task-card" style="padding:20px;">
@@ -70,14 +272,7 @@
 
             <div class="form-group">
                 <label>Transaction PIN (4 digits)</label>
-                <input
-                    type="password"
-                    id="reg-pin"
-                    placeholder="Create your 4-digit PIN"
-                    maxlength="4"
-                    inputmode="numeric"
-                    pattern="[0-9]{4}"
-                    autocomplete="new-password">
+                <input type="password" id="reg-pin" placeholder="Create your 4-digit PIN" maxlength="4" inputmode="numeric" pattern="[0-9]{4}" autocomplete="new-password">
             </div>
 
             <div class="form-group">
@@ -99,9 +294,7 @@
                 </label>
             </div>
 
-            <button class="full-action-btn" style="margin-top:10px;" onclick="doSignup()">
-                CREATE ACCOUNT
-            </button>
+            <button class="full-action-btn" style="margin-top:10px;" onclick="doSignup()">CREATE ACCOUNT</button>
 
             <button class="prompt-btn-cancel" style="width:100%;margin-top:10px;" onclick="showAuthPage('auth-screen')">
                 BACK TO LOGIN
@@ -168,7 +361,7 @@
                     <div class="action-tile-icon">₿</div>
                     <div>
                         <div class="action-tile-title">Buy Crypto</div>
-                        <div class="action-tile-sub">Instant USDT/BTC</div>
+                        <div class="action-tile-sub">7 crypto options</div>
                     </div>
                 </button>
 
@@ -202,30 +395,186 @@
         <main class="page-view" id="buy-screen">
             <div class="full-page-header">₿ BUY CRYPTO</div>
 
+            <p class="crypto-intro">
+                Buy small amounts of cryptocurrency with Naira and receive them at your external wallet address.
+                Minimum purchase: ₦1,500.
+            </p>
+
+            <div class="crypto-price-header">
+                <h3>Select Cryptocurrency</h3>
+                <span class="crypto-refresh" id="crypto-refresh-status">Loading prices...</span>
+            </div>
+
+            <div class="crypto-grid" id="crypto-grid">
+
+                <button type="button" class="crypto-card selected" id="coin-card-usdt" onclick="selectCrypto('usdt')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-usdt" alt="USDT logo" src="https://assets.coingecko.com/coins/images/325/large/Tether.png">
+                        <div>
+                            <div class="crypto-symbol">USDT</div>
+                            <div class="crypto-name">Tether</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-usdt">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+                <button type="button" class="crypto-card" id="coin-card-bnb" onclick="selectCrypto('bnb')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-bnb" alt="BNB logo" src="https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png">
+                        <div>
+                            <div class="crypto-symbol">BNB</div>
+                            <div class="crypto-name">BNB</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-bnb">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+                <button type="button" class="crypto-card" id="coin-card-trx" onclick="selectCrypto('trx')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-trx" alt="TRX logo" src="https://assets.coingecko.com/coins/images/1094/large/tron-logo.png">
+                        <div>
+                            <div class="crypto-symbol">TRX</div>
+                            <div class="crypto-name">TRON</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-trx">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+                <button type="button" class="crypto-card" id="coin-card-ton" onclick="selectCrypto('ton')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-ton" alt="TON logo" src="https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png">
+                        <div>
+                            <div class="crypto-symbol">TON</div>
+                            <div class="crypto-name">Toncoin</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-ton">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+                <button type="button" class="crypto-card" id="coin-card-arb" onclick="selectCrypto('arb')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-arb" alt="ARB logo" src="https://assets.coingecko.com/coins/images/16547/large/arb.jpg">
+                        <div>
+                            <div class="crypto-symbol">ARB</div>
+                            <div class="crypto-name">Arbitrum</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-arb">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+                <button type="button" class="crypto-card" id="coin-card-eth" onclick="selectCrypto('eth')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-eth" alt="ETH logo" src="https://assets.coingecko.com/coins/images/279/large/ethereum.png">
+                        <div>
+                            <div class="crypto-symbol">ETH</div>
+                            <div class="crypto-name">Ethereum</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-eth">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+                <button type="button" class="crypto-card" id="coin-card-pi" onclick="selectCrypto('pi')">
+                    <div class="crypto-card-top">
+                        <img class="crypto-logo" id="coin-logo-pi" alt="PI logo" src="https://assets.coingecko.com/coins/images/54342/large/pi_network.jpg">
+                        <div>
+                            <div class="crypto-symbol">PI</div>
+                            <div class="crypto-name">Pi Network</div>
+                        </div>
+                    </div>
+                    <div class="crypto-price" id="coin-price-pi">Loading...</div>
+                    <div class="crypto-price-label">Market price in NGN</div>
+                </button>
+
+            </div>
+
+            <div class="crypto-selected-panel">
+                <div class="crypto-selected-top">
+                    <img id="selected-crypto-logo" src="https://assets.coingecko.com/coins/images/325/large/Tether.png" alt="Selected cryptocurrency">
+                    <div>
+                        <div class="crypto-selected-name" id="selected-crypto-name">USDT — Tether</div>
+                        <div class="crypto-selected-network" id="selected-crypto-network">Network: TRON (TRC20)</div>
+                    </div>
+                </div>
+
+                <div style="font-size:12px;color:#94a3b8;">Current market price</div>
+                <div class="crypto-market-price" id="selected-crypto-price">Loading price...</div>
+            </div>
+
             <div class="form-group">
-                <label>Select Asset</label>
-                <select>
-                    <option>USDT (BEP20)</option>
-                    <option>BTC</option>
+                <label>Network</label>
+                <select id="crypto-network" onchange="updateCryptoNetwork()">
+                    <option value="TRC20">TRON (TRC20)</option>
+                    <option value="BEP20">BNB Smart Chain (BEP20)</option>
+                    <option value="TON">TON Network</option>
+                    <option value="ARBITRUM">Arbitrum One</option>
                 </select>
             </div>
 
             <div class="form-group">
                 <label>Amount in Naira (₦)</label>
-                <input type="number" placeholder="e.g. 5000">
+                <input type="number" id="crypto-naira-amount" placeholder="Minimum ₦1,500" min="1500" step="100" inputmode="decimal" oninput="calculateCryptoEstimate()">
+                <div class="crypto-small">Minimum purchase is ₦1,500. The estimate uses the displayed market price.</div>
             </div>
 
             <div class="form-group">
                 <label>External Wallet Address</label>
-                <input type="text" placeholder="Paste Trust Wallet address">
+                <input type="text" id="crypto-wallet-address" class="crypto-address" placeholder="Paste your receiving wallet address" autocomplete="off" spellcheck="false">
             </div>
 
-            <div class="form-group">
-                <label>Transaction PIN</label>
-                <input type="password" placeholder="Enter 4-digit PIN" maxlength="4" inputmode="numeric">
+            <div class="crypto-warning">
+                <strong>Important:</strong> Make sure the receiving wallet supports the selected network. Sending crypto through the wrong network can result in permanent loss.
             </div>
 
-            <button class="full-action-btn">PURCHASE CRYPTO</button>
+            <button type="button" class="full-action-btn" onclick="previewCryptoPurchase()">
+                PREVIEW PURCHASE
+            </button>
+
+            <div class="crypto-estimate" id="crypto-estimate">
+                <h3 style="margin:0 0 12px;">Purchase Estimate</h3>
+
+                <div class="crypto-estimate-row">
+                    <span>Asset</span>
+                    <strong id="estimate-asset">USDT</strong>
+                </div>
+
+                <div class="crypto-estimate-row">
+                    <span>Network</span>
+                    <strong id="estimate-network">TRC20</strong>
+                </div>
+
+                <div class="crypto-estimate-row">
+                    <span>Naira amount</span>
+                    <strong id="estimate-naira">₦0.00</strong>
+                </div>
+
+                <div class="crypto-estimate-row">
+                    <span>Estimated crypto</span>
+                    <strong class="crypto-estimate-total" id="estimate-crypto">0</strong>
+                </div>
+
+                <div class="crypto-estimate-row">
+                    <span>Receiving address</span>
+                    <strong id="estimate-address" style="max-width:60%;"></strong>
+                </div>
+
+                <p class="crypto-small">
+                    This is only a market-price estimate, not a confirmed order. Provider exchange rates, fees and network charges may change the final amount.
+                </p>
+
+                <div class="crypto-warning">
+                    <strong>Purchases are not active yet.</strong>
+                    GuyPay still needs a connected payment and crypto-liquidity provider before it can accept payment and deliver cryptocurrency.
+                </div>
+            </div>
+
+            <p id="crypto-status" style="text-align:center;font-size:13px;margin-top:12px;" aria-live="polite"></p>
+
             <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%;margin-top:10px;">CANCEL</button>
         </main>
 
@@ -315,7 +664,6 @@
                 <div class="profile-username" id="profile-email">@email</div>
             </div>
 
-            <!-- PIN SETUP -->
             <div class="task-card" style="padding:20px;margin-top:15px;">
                 <h3 style="margin-top:0;">Transaction PIN</h3>
                 <p style="font-size:13px;color:var(--muted);">
@@ -369,13 +717,339 @@
 
         let currentUser = null;
 
-        // STATUS MESSAGE
+        // CRYPTO MARKET DATA
+        const CRYPTO_ASSETS = {
+            usdt: {
+                id: "tether",
+                symbol: "USDT",
+                name: "Tether",
+                logo: "https://assets.coingecko.com/coins/images/325/large/Tether.png",
+                networks: ["TRC20", "BEP20", "TON", "ARBITRUM"],
+                defaultNetwork: "TRC20"
+            },
+            bnb: {
+                id: "binancecoin",
+                symbol: "BNB",
+                name: "BNB",
+                logo: "https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png",
+                networks: ["BEP20"],
+                defaultNetwork: "BEP20"
+            },
+            trx: {
+                id: "tron",
+                symbol: "TRX",
+                name: "TRON",
+                logo: "https://assets.coingecko.com/coins/images/1094/large/tron-logo.png",
+                networks: ["TRC20"],
+                defaultNetwork: "TRC20"
+            },
+            ton: {
+                id: "the-open-network",
+                symbol: "TON",
+                name: "Toncoin",
+                logo: "https://assets.coingecko.com/coins/images/17980/large/ton_symbol.png",
+                networks: ["TON"],
+                defaultNetwork: "TON"
+            },
+            arb: {
+                id: "arbitrum",
+                symbol: "ARB",
+                name: "Arbitrum",
+                logo: "https://assets.coingecko.com/coins/images/16547/large/arb.jpg",
+                networks: ["ARBITRUM"],
+                defaultNetwork: "ARBITRUM"
+            },
+            eth: {
+                id: "ethereum",
+                symbol: "ETH",
+                name: "Ethereum",
+                logo: "https://assets.coingecko.com/coins/images/279/large/ethereum.png",
+                networks: ["ARBITRUM"],
+                defaultNetwork: "ARBITRUM"
+            },
+            pi: {
+                id: "pi-network",
+                symbol: "PI",
+                name: "Pi Network",
+                logo: "https://assets.coingecko.com/coins/images/54342/large/pi_network.jpg",
+                networks: ["PI"],
+                defaultNetwork: "PI"
+            }
+        };
+
+        const NETWORK_NAMES = {
+            TRC20: "TRON (TRC20)",
+            BEP20: "BNB Smart Chain (BEP20)",
+            TON: "TON Network",
+            ARBITRUM: "Arbitrum One",
+            PI: "Pi Mainnet"
+        };
+
+        let selectedCrypto = "usdt";
+        let cryptoPrices = {};
+        let cryptoPricesUpdatedAt = null;
+
+        function formatNaira(value) {
+            if (!Number.isFinite(value)) return "Price unavailable";
+
+            return new Intl.NumberFormat("en-NG", {
+                style: "currency",
+                currency: "NGN",
+                maximumFractionDigits: value < 100 ? 2 : 0
+            }).format(value);
+        }
+
+        function formatCrypto(value) {
+            if (!Number.isFinite(value)) return "—";
+
+            return new Intl.NumberFormat("en-US", {
+                maximumFractionDigits: 8
+            }).format(value);
+        }
+
         function setStatus(id, message, color = "yellow") {
             const element = document.getElementById(id);
             if (!element) return;
 
             element.style.color = color;
             element.innerText = message;
+        }
+
+        // LOAD LIVE PRICES AND LOGOS FROM COINGECKO
+        async function loadCryptoPrices() {
+            const status = document.getElementById("crypto-refresh-status");
+
+            if (status) status.innerText = "Updating prices...";
+
+            const ids = Object.values(CRYPTO_ASSETS)
+                .map(asset => asset.id)
+                .filter((id, index, array) => array.indexOf(id) === index)
+                .join(",");
+
+            const endpoint =
+                "https://api.coingecko.com/api/v3/coins/markets" +
+                "?vs_currency=ngn" +
+                "&ids=" + encodeURIComponent(ids) +
+                "&order=market_cap_desc" +
+                "&per_page=100" +
+                "&page=1" +
+                "&sparkline=false";
+
+            try {
+                const response = await fetch(endpoint, {
+                    method: "GET",
+                    headers: { "accept": "application/json" }
+                });
+
+                if (!response.ok) {
+                    throw new Error("Market data service returned HTTP " + response.status);
+                }
+
+                const results = await response.json();
+
+                if (!Array.isArray(results) || results.length === 0) {
+                    throw new Error("No market prices were returned.");
+                }
+
+                cryptoPrices = {};
+
+                results.forEach(coin => {
+                    cryptoPrices[coin.id] = {
+                        priceNGN: Number(coin.current_price),
+                        priceUSD: Number(coin.current_price_usd || 0),
+                        image: coin.image || null,
+                        lastUpdated: coin.last_updated || null
+                    };
+                });
+
+                Object.keys(CRYPTO_ASSETS).forEach(key => {
+                    const asset = CRYPTO_ASSETS[key];
+                    const market = cryptoPrices[asset.id];
+
+                    if (!market) return;
+
+                    if (market.image) {
+                        asset.logo = market.image;
+
+                        const logo = document.getElementById("coin-logo-" + key);
+                        if (logo) logo.src = market.image;
+
+                        if (selectedCrypto === key) {
+                            document.getElementById("selected-crypto-logo").src = market.image;
+                        }
+                    }
+
+                    const priceElement = document.getElementById("coin-price-" + key);
+
+                    if (priceElement && Number.isFinite(market.priceNGN)) {
+                        priceElement.innerText = formatNaira(market.priceNGN);
+                    }
+                });
+
+                cryptoPricesUpdatedAt = new Date();
+
+                if (status) {
+                    status.innerText = "Updated " + cryptoPricesUpdatedAt.toLocaleTimeString();
+                }
+
+                updateSelectedCryptoDisplay();
+                calculateCryptoEstimate();
+
+            } catch (error) {
+                console.error("Crypto market data error:", error);
+
+                if (status) status.innerText = "Live prices unavailable";
+
+                Object.keys(CRYPTO_ASSETS).forEach(key => {
+                    const priceElement = document.getElementById("coin-price-" + key);
+                    if (priceElement && !cryptoPrices[CRYPTO_ASSETS[key].id]) {
+                        priceElement.innerText = "Unavailable";
+                    }
+                });
+
+                document.getElementById("selected-crypto-price").innerText =
+                    "Unable to load live price. Please try again.";
+            }
+        }
+
+        function selectCrypto(key) {
+            if (!CRYPTO_ASSETS[key]) return;
+
+            selectedCrypto = key;
+
+            Object.keys(CRYPTO_ASSETS).forEach(assetKey => {
+                const card = document.getElementById("coin-card-" + assetKey);
+                if (card) {
+                    card.classList.toggle("selected", assetKey === key);
+                }
+            });
+
+            const asset = CRYPTO_ASSETS[key];
+            const networkSelect = document.getElementById("crypto-network");
+
+            networkSelect.innerHTML = "";
+
+            asset.networks.forEach(network => {
+                const option = document.createElement("option");
+                option.value = network;
+                option.textContent = NETWORK_NAMES[network];
+                networkSelect.appendChild(option);
+            });
+
+            networkSelect.value = asset.defaultNetwork;
+
+            document.getElementById("crypto-estimate").style.display = "none";
+            setStatus("crypto-status", "");
+
+            updateSelectedCryptoDisplay();
+            calculateCryptoEstimate();
+        }
+
+        function updateCryptoNetwork() {
+            updateSelectedCryptoDisplay();
+            calculateCryptoEstimate();
+        }
+
+        function updateSelectedCryptoDisplay() {
+            const asset = CRYPTO_ASSETS[selectedCrypto];
+            const market = cryptoPrices[asset.id];
+
+            document.getElementById("selected-crypto-logo").src = asset.logo;
+            document.getElementById("selected-crypto-name").innerText =
+                asset.symbol + " — " + asset.name;
+
+            const network = document.getElementById("crypto-network").value;
+
+            document.getElementById("selected-crypto-network").innerText =
+                "Network: " + (NETWORK_NAMES[network] || network);
+
+            document.getElementById("selected-crypto-price").innerText =
+                market && Number.isFinite(market.priceNGN)
+                    ? formatNaira(market.priceNGN) + " per " + asset.symbol
+                    : "Live price unavailable";
+        }
+
+        function calculateCryptoEstimate() {
+            const amount = Number(document.getElementById("crypto-naira-amount").value);
+            const asset = CRYPTO_ASSETS[selectedCrypto];
+            const market = cryptoPrices[asset.id];
+
+            const estimateBox = document.getElementById("crypto-estimate");
+
+            if (!Number.isFinite(amount) || amount < 1500 || !market || !market.priceNGN) {
+                if (estimateBox.style.display === "block") {
+                    estimateBox.style.display = "none";
+                }
+                return;
+            }
+
+            const estimatedCrypto = amount / market.priceNGN;
+
+            document.getElementById("estimate-asset").innerText = asset.symbol;
+            document.getElementById("estimate-network").innerText =
+                NETWORK_NAMES[document.getElementById("crypto-network").value];
+
+            document.getElementById("estimate-naira").innerText = formatNaira(amount);
+
+            document.getElementById("estimate-crypto").innerText =
+                formatCrypto(estimatedCrypto) + " " + asset.symbol;
+
+            document.getElementById("estimate-address").innerText =
+                document.getElementById("crypto-wallet-address").value.trim();
+
+            if (estimateBox.style.display === "block") {
+                estimateBox.style.display = "block";
+            }
+        }
+
+        function previewCryptoPurchase() {
+            const amount = Number(document.getElementById("crypto-naira-amount").value);
+            const address = document.getElementById("crypto-wallet-address").value.trim();
+
+            const asset = CRYPTO_ASSETS[selectedCrypto];
+            const market = cryptoPrices[asset.id];
+
+            if (!Number.isFinite(amount) || amount < 1500) {
+                setStatus("crypto-status", "Minimum purchase amount is ₦1,500.", "red");
+                return;
+            }
+
+            if (!address) {
+                setStatus("crypto-status", "Please enter your external wallet address.", "red");
+                return;
+            }
+
+            if (!market || !Number.isFinite(market.priceNGN) || market.priceNGN <= 0) {
+                setStatus("crypto-status", "Live price is unavailable. Please try again later.", "red");
+                return;
+            }
+
+            const network = document.getElementById("crypto-network").value;
+
+            document.getElementById("estimate-asset").innerText = asset.symbol;
+            document.getElementById("estimate-network").innerText =
+                NETWORK_NAMES[network];
+
+            document.getElementById("estimate-naira").innerText =
+                formatNaira(amount);
+
+            document.getElementById("estimate-crypto").innerText =
+                formatCrypto(amount / market.priceNGN) + " " + asset.symbol;
+
+            document.getElementById("estimate-address").innerText = address;
+
+            document.getElementById("crypto-estimate").style.display = "block";
+
+            setStatus(
+                "crypto-status",
+                "Estimate prepared. No payment has been taken and no crypto has been sent.",
+                "#38bdf8"
+            );
+
+            document.getElementById("crypto-estimate").scrollIntoView({
+                behavior: "smooth",
+                block: "nearest"
+            });
         }
 
         // AUTH SCREEN NAVIGATION
@@ -428,6 +1102,10 @@
 
                 if (matchingButton) matchingButton.classList.add("active");
             }
+
+            if (screenId === "buy-screen" && !cryptoPricesUpdatedAt) {
+                loadCryptoPrices();
+            }
         }
 
         // SHOW MAIN APP
@@ -441,7 +1119,8 @@
             document.getElementById("main-app").style.display = "block";
             document.getElementById("bottom-nav").style.display = "grid";
 
-            document.getElementById("user-email-display").innerText = user.email || "Welcome back!";
+            document.getElementById("user-email-display").innerText =
+                user.email || "Welcome back!";
 
             document.getElementById("profile-email").innerText =
                 "@" + (user.email || "").split("@")[0];
@@ -528,8 +1207,6 @@
                     return;
                 }
 
-                // If Supabase returns an authenticated session,
-                // create the PIN immediately through the protected function.
                 if (data.session) {
                     const { data: pinData, error: pinError } =
                         await db.functions.invoke("guypay-pin", {
@@ -552,8 +1229,6 @@
 
                     setTimeout(() => showMainApp(data.user), 1200);
                 } else {
-                    // Email confirmation is enabled.
-                    // Never store the unverified user's PIN in browser storage.
                     document.getElementById("reg-pin").value = "";
 
                     setStatus(
@@ -696,6 +1371,13 @@
                 showAuthScreen();
             }
         });
+
+        // REFRESH MARKET DATA EVERY 60 SECONDS WHILE APP IS OPEN
+        setInterval(() => {
+            if (document.getElementById("main-app").style.display !== "none") {
+                loadCryptoPrices();
+            }
+        }, 60000);
 
         // START APPLICATION
         checkSession();
