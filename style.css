@@ -4,22 +4,25 @@
     --border: #1b2636;
     --text: #f1f5f9;
     --muted: #8899a6;
-    --cyan: #38bdf8; /* Exact Fidexa Cyan */
-    --blue: #0284c7; /* Exact Fidexa Blue */
+    --cyan: #38bdf8;
+    --blue: #0284c7;
     --yellow: #facc15;
     --red: #f87171;
     --green: #4ade80;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; overflow: hidden; background: var(--bg); }
-body { font-family: Arial, Helvetica, sans-serif; color: var(--text); -webkit-tap-highlight-color: transparent; }
+
+/* FIX: Removed overflow:hidden from body so the landing page can scroll */
+html, body { height: 100%; background: var(--bg); }
+body { overflow-y: auto; font-family: Arial, Helvetica, sans-serif; color: var(--text); -webkit-tap-highlight-color: transparent; }
+
 button { font: inherit; cursor: pointer; border: none; }
 button:active { transform: scale(.98); }
 input, select { font: inherit; }
 
 /* =========================================================
-   APP STYLES (Hidden from landing page)
+   APP STYLES
 ========================================================= */
 .app {
     max-width: 480px; height: 100vh; height: 100dvh; margin: auto;
@@ -121,9 +124,9 @@ input, select { font: inherit; }
 .landing-body { 
     background-color: var(--bg); 
     color: var(--text); 
-    height: auto; 
+    height: auto !important; 
     min-height: 100vh;
-    overflow-y: auto !important; /* Forces scrolling */
+    overflow-y: auto !important;
     display: block !important;
 }
 .hero-section { display: flex; flex-direction: column; padding: 40px 20px; text-align: center; max-width: 480px; margin: 0 auto; }
