@@ -19,7 +19,7 @@ button:active { transform: scale(.98); }
 input, select { font: inherit; }
 
 /* =========================================================
-   APP STYLES
+   APP STYLES (Hidden from landing page)
 ========================================================= */
 .app {
     max-width: 480px; height: 100vh; height: 100dvh; margin: auto;
@@ -122,8 +122,9 @@ input, select { font: inherit; }
     background-color: var(--bg); 
     color: var(--text); 
     height: auto; 
-    overflow-y: auto; /* This allows scrolling */
     min-height: 100vh;
+    overflow-y: auto !important; /* Forces scrolling */
+    display: block !important;
 }
 .hero-section { display: flex; flex-direction: column; padding: 40px 20px; text-align: center; max-width: 480px; margin: 0 auto; }
 .hero-content h1 { font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 15px; }
