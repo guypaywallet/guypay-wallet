@@ -10,10 +10,16 @@
     <!-- Load Supabase Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
-    <!-- Load our custom script AFTER Supabase is loaded -->
+    <!-- Load our custom script AFTER Supabase -->
     <script src="app.js" defer></script>
 </head>
 <body>
+
+    <!-- DEBUG CONSOLE -->
+    <div id="debug-box" style="position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,0,0,0.9); color: white; font-size: 12px; padding: 10px; z-index: 9999; display: none; font-family: monospace;">
+        <strong>Debug Error:</strong> <span id="debug-text"></span>
+        <button onclick="document.getElementById('debug-box').style.display='none'" style="background:white; color:red; border:none; padding:2px 5px; float:right;">X</button>
+    </div>
 
     <!-- ========================================== -->
     <!-- 0. AUTHENTICATION SCREEN (Login / Signup)  -->
@@ -34,7 +40,6 @@
                 <input type="password" id="auth-password" placeholder="Enter a strong password">
             </div>
 
-            <!-- Added onclick functions directly here -->
             <button id="btn-login" class="full-action-btn" style="margin-top: 10px;" onclick="window.doLogin()">LOG IN</button>
             <button id="btn-signup" class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);" onclick="window.doSignup()">CREATE NEW ACCOUNT</button>
         </div>
