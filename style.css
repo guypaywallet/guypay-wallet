@@ -130,4 +130,42 @@ input, select { font: inherit; }
 .feature-card h3 { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 8px; }
 .feature-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
 .landing-footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 30px; }
-.landing-footer p { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
+.landing-footer p { font-size: 11px; color: var(--muted); margin-bottom: 5px; }/* =========================================================
+   NEW LANDING PAGE STYLES (Header, Crypto, Networks)
+========================================================= */
+
+/* Header */
+.landing-header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 15px 20px; background: var(--panel); border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 1000;
+}
+.logo { font-size: 20px; font-weight: 900; color: #fff; }
+.logo span { color: var(--cyan); }
+.header-buttons { display: flex; gap: 10px; }
+.btn-login { color: var(--cyan); text-decoration: none; font-size: 13px; font-weight: 800; padding: 8px 12px; border-radius: 8px; }
+.btn-register { background: var(--cyan); color: #000; text-decoration: none; font-size: 13px; font-weight: 900; padding: 8px 12px; border-radius: 8px; }
+
+/* Crypto Prices */
+.crypto-list { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
+.crypto-row { display: flex; justify-content: space-between; align-items: center; padding: 15px; border-bottom: 1px solid var(--border); }
+.crypto-row:last-child { border-bottom: none; }
+.crypto-left { display: flex; align-items: center; gap: 12px; }
+.crypto-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 16px; }
+.crypto-name { font-size: 15px; font-weight: 900; color: #fff; }
+.crypto-sub { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+.crypto-right { text-align: right; }
+.crypto-price { font-size: 15px; font-weight: 900; color: #fff; }
+.crypto-change { font-size: 11px; font-weight: 800; margin-top: 2px; }
+.crypto-change.up { color: var(--green); }
+.crypto-change.down { color: var(--red); }
+.loading-text { text-align: center; padding: 20px; color: var(--muted); font-size: 13px; font-weight: 700; }
+
+/* Networks */
+.network-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.network-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; text-align: center; }
+.network-logo { font-size: 20px; font-weight: 900; margin-bottom: 5px; }
+.network-card p { font-size: 11px; color: var(--muted); font-weight: 700; }
+
+/* Hero Actions */
+.hero-actions { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
