@@ -6,47 +6,62 @@
     <meta name="theme-color" content="#05080c">
     <title>GuyPay Wallet App</title>
     <link rel="stylesheet" href="style.css">
-    
     <!-- Load Supabase Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
-    <!-- Load our custom script AFTER Supabase -->
-    <script src="app.js" defer></script>
+    <script src="app.js?v=3" defer></script>
 </head>
 <body>
 
-    <!-- DEBUG CONSOLE -->
-    <div id="debug-box" style="position: fixed; bottom: 0; left: 0; width: 100%; background: rgba(255,0,0,0.9); color: white; font-size: 12px; padding: 10px; z-index: 9999; display: none; font-family: monospace;">
-        <strong>Debug Error:</strong> <span id="debug-text"></span>
-        <button onclick="document.getElementById('debug-box').style.display='none'" style="background:white; color:red; border:none; padding:2px 5px; float:right;">X</button>
-    </div>
-
     <!-- ========================================== -->
-    <!-- 0. AUTHENTICATION SCREEN (Login / Signup)  -->
+    <!-- 0. LOGIN SCREEN                            -->
     <!-- ========================================== -->
     <div id="auth-screen" class="page-view active" style="padding-top: 50px;">
         <div class="header-text">
             <h1 style="font-size: 32px;">Welcome to GuyPay</h1>
-            <p>Your all-in-one crypto & digital wallet.</p>
+            <p>Log in to your crypto & digital wallet.</p>
         </div>
 
         <div class="task-card" style="padding: 20px;">
             <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" id="auth-email" placeholder="e.g. abubakar@gmail.com">
+                <input type="email" id="login-email" placeholder="e.g. abubakar@gmail.com">
             </div>
             <div class="form-group">
                 <label>Password</label>
-                <input type="password" id="auth-password" placeholder="Enter a strong password">
+                <input type="password" id="login-password" placeholder="Enter your password">
             </div>
 
-            <button id="btn-login" class="full-action-btn" style="margin-top: 10px;" onclick="window.doLogin()">LOG IN</button>
-            <button id="btn-signup" class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);" onclick="window.doSignup()">CREATE NEW ACCOUNT</button>
+            <button class="full-action-btn" style="margin-top: 10px;" onclick="window.doLogin()">LOG IN</button>
+            <button class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);" onclick="window.showScreen('register-screen')">CREATE NEW ACCOUNT</button>
         </div>
-        
-        <p style="text-align: center; margin-top: 20px; font-size: 11px; color: var(--muted);">
-            By continuing, you agree to GuyPay's Terms of Service.
-        </p>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- 0.5 REGISTER SCREEN                        -->
+    <!-- ========================================== -->
+    <div id="register-screen" class="page-view" style="padding-top: 50px;">
+        <div class="header-text">
+            <h1 style="font-size: 32px;">Create Account</h1>
+            <p>Join GuyPay and start trading today.</p>
+        </div>
+
+        <div class="task-card" style="padding: 20px;">
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="reg-email" placeholder="e.g. abubakar@gmail.com">
+            </div>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Create a strong password">
+            </div>
+            <div class="form-group">
+                <label>Referral Code (Optional)</label>
+                <input type="text" id="reg-referral" placeholder="Enter referral code">
+            </div>
+
+            <button class="full-action-btn" style="margin-top: 10px;" onclick="window.doSignup()">CREATE ACCOUNT</button>
+            <button class="prompt-btn-cancel" style="width:100%; margin-top:10px;" onclick="window.showScreen('auth-screen')">BACK TO LOGIN</button>
+        </div>
     </div>
 
     <!-- ========================================== -->
@@ -60,7 +75,6 @@
                 <p id="user-email-display">Welcome back!</p>
             </div>
 
-            <!-- Balance Card -->
             <div class="balance-card">
                 <div class="balance-dot"></div>
                 <div class="balance-label">TOTAL BALANCE</div>
@@ -68,10 +82,9 @@
                     <div class="balance-value" id="naira-balance">0.00</div>
                     <div class="balance-token">NGN</div>
                 </div>
-                <button id="btn-deposit" class="start-mining-btn" style="margin-top: 15px;" onclick="window.showScreen('deposit-screen')">+ ADD MONEY</button>
+                <button class="start-mining-btn" style="margin-top: 15px;" onclick="window.showScreen('deposit-screen')">+ ADD MONEY</button>
             </div>
 
-            <!-- Services Grid -->
             <div class="full-page-header" style="margin-top: 25px;">⚡ SERVICES</div>
             <div class="interactive-grid">
                 <button class="action-tile" onclick="window.showScreen('buy-screen')">
@@ -109,46 +122,23 @@
         <main class="page-view" id="buy-screen">
             <div class="full-page-header">₿ BUY CRYPTO</div>
             <div class="full-page-sub">Send crypto directly to your external wallet.</div>
-            
             <div class="form-group">
                 <label>Select Asset</label>
-                <select id="crypto-asset">
-                    <option value="USDT">USDT (BEP20)</option>
-                    <option value="BTC">Bitcoin (BTC)</option>
-                </select>
+                <select id="crypto-asset"><option value="USDT">USDT (BEP20)</option><option value="BTC">Bitcoin (BTC)</option></select>
             </div>
-            <div class="form-group">
-                <label>Amount in Naira (₦)</label>
-                <input type="number" id="amount-ngn" placeholder="e.g. 5000">
-            </div>
-            <div class="form-group">
-                <label>External Wallet Address</label>
-                <input type="text" id="wallet-address" placeholder="Paste Trust Wallet address">
-            </div>
-            <div class="form-group">
-                <label>Transaction PIN</label>
-                <input type="password" id="tx-pin" placeholder="Enter 4-digit PIN" maxlength="4">
-            </div>
-
-            <button id="btn-buy-crypto" class="full-action-btn" onclick="window.buyCrypto()">PURCHASE CRYPTO</button>
+            <div class="form-group"><label>Amount in Naira (₦)</label><input type="number" id="amount-ngn" placeholder="e.g. 5000"></div>
+            <div class="form-group"><label>External Wallet Address</label><input type="text" id="wallet-address" placeholder="Paste Trust Wallet address"></div>
+            <div class="form-group"><label>Transaction PIN</label><input type="password" id="tx-pin" placeholder="Enter 4-digit PIN" maxlength="4"></div>
+            <button class="full-action-btn" onclick="window.buyCrypto()">PURCHASE CRYPTO</button>
             <button onclick="window.showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
         </main>
 
         <!-- 3. AIRTIME SCREEN -->
         <main class="page-view" id="airtime-screen">
             <div class="full-page-header">📱 BUY AIRTIME</div>
-            <div class="form-group">
-                <label>Select Network</label>
-                <select><option>MTN</option><option>Airtel</option><option>Glo</option><option>9Mobile</option></select>
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" placeholder="08012345678">
-            </div>
-            <div class="form-group">
-                <label>Amount (₦)</label>
-                <input type="number" placeholder="e.g. 500">
-            </div>
+            <div class="form-group"><label>Select Network</label><select><option>MTN</option><option>Airtel</option><option>Glo</option><option>9Mobile</option></select></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="08012345678"></div>
+            <div class="form-group"><label>Amount (₦)</label><input type="number" placeholder="e.g. 500"></div>
             <button class="full-action-btn">BUY AIRTIME</button>
             <button onclick="window.showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
         </main>
@@ -156,18 +146,9 @@
         <!-- 4. DATA SCREEN -->
         <main class="page-view" id="data-screen">
             <div class="full-page-header">🌐 BUY DATA</div>
-            <div class="form-group">
-                <label>Select Network</label>
-                <select><option>MTN</option><option>Airtel</option><option>Glo</option><option>9Mobile</option></select>
-            </div>
-            <div class="form-group">
-                <label>Phone Number</label>
-                <input type="tel" placeholder="08012345678">
-            </div>
-            <div class="form-group">
-                <label>Select Plan</label>
-                <select><option>1GB - ₦300 (30 Days)</option><option>2GB - ₦600 (30 Days)</option></select>
-            </div>
+            <div class="form-group"><label>Select Network</label><select><option>MTN</option><option>Airtel</option><option>Glo</option><option>9Mobile</option></select></div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="08012345678"></div>
+            <div class="form-group"><label>Select Plan</label><select><option>1GB - ₦300 (30 Days)</option><option>2GB - ₦600 (30 Days)</option></select></div>
             <button class="full-action-btn">BUY DATA</button>
             <button onclick="window.showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
         </main>
@@ -179,10 +160,8 @@
             <div class="task-card" style="padding: 20px;">
                 <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Bank Name</p>
                 <p style="font-weight: 900; font-size: 16px; margin-bottom: 15px;">Monnify (9PSB)</p>
-                
                 <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Account Number</p>
                 <p style="font-weight: 900; font-size: 24px; color: var(--cyan); margin-bottom: 15px;">Loading...</p>
-                
                 <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Account Name</p>
                 <p style="font-weight: 900; font-size: 16px;">GuyPay / Abubakar</p>
             </div>
@@ -207,15 +186,6 @@
                 <div class="profile-name" id="profile-name">User</div>
                 <div class="profile-username" id="profile-email">@email</div>
                 <div class="profile-id">ID: 8839201</div>
-            </div>
-            
-            <div class="profile-menu-item">
-                <div class="profile-menu-left"><span class="profile-menu-icon">🔒</span><span class="profile-menu-title">Change Transaction PIN</span></div>
-                <span class="profile-menu-arrow">›</span>
-            </div>
-            <div class="profile-menu-item">
-                <div class="profile-menu-left"><span class="profile-menu-icon">💬</span><span class="profile-menu-title">Chat Support</span></div>
-                <span class="profile-menu-arrow">›</span>
             </div>
             <div class="profile-menu-item" onclick="window.handleLogout()" style="border-color:rgba(248,113,113,.3);">
                 <div class="profile-menu-left"><span class="profile-menu-icon">🚪</span><span class="profile-menu-title" style="color:var(--red);">Log Out</span></div>
