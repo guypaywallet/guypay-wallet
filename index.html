@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GuyPay Wallet - Instant Crypto, Airtime & Data</title>
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
 </head>
 <body class="landing-body">
@@ -25,6 +26,11 @@
             
             <div class="hero-actions">
                 <a href="app.html" class="hero-btn">Create Free Account</a>
+                
+                <!-- The Download Button (Hidden by default) -->
+                <button id="download-btn" class="download-btn" style="display: none;">
+                    📥 Download GuyPay App
+                </button>
             </div>
             
             <div class="trust-badges">
@@ -95,12 +101,12 @@
         <p>Built for the Nigerian Market.</p>
     </footer>
 
-    <!-- SCRIPT TO FETCH LIVE PRICES -->
+    <!-- SCRIPT TO FETCH LIVE PRICES & PWA INSTALL -->
     <script>
+        // --- 1. FETCH LIVE PRICES ---
         async function fetchLivePrices() {
             const container = document.getElementById('crypto-prices');
             try {
-                // Using CoinGecko's free public API (Allows GitHub Pages)
                 const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether,binancecoin,tron,the-open-network,arbitrum&vs_currencies=usd&include_24hr_change=true');
                 const data = await res.json();
                 
@@ -138,10 +144,36 @@
                 container.innerHTML = html;
             } catch (e) {
                 container.innerHTML = '<div class="loading-text" style="color: var(--red);">Failed to load prices. Check connection.</div>';
-                console.error(e);
             }
         }
         fetchLivePrices();
+
+        // --- 2. PWA INSTALL LOGIC ---
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('sw.js');
+        }
+
+        let deferredPrompt;
+        const downloadBtn = document.getElementById('download-btn');
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            downloadBtn.style.display = 'inline-block'; // Show button
+        });
+
+        downloadBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    downloadBtn.style.display = 'none';
+                }
+                deferredPrompt = null;
+            } else {
+                alert("To install GuyPay: Tap the Share button (or three dots) at the top of your browser and select 'Add to Home Screen'.");
+            }
+        });
     </script>
 </body>
 </html>
