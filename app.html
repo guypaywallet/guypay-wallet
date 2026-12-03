@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,66 +7,142 @@
     <meta name="theme-color" content="#05080c">
     <title>GuyPay Wallet App</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Load Supabase -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
-    <!-- 0. LOGIN SCREEN -->
-    <div id="auth-screen" class="page-view active" style="padding-top: 50px;">
+    <!-- LOGIN SCREEN -->
+    <div id="auth-screen" class="page-view active" style="padding-top:50px;">
         <div class="header-text">
-            <h1 style="font-size: 32px;">Welcome to GuyPay</h1>
+            <h1 style="font-size:32px;">Welcome to GuyPay</h1>
             <p>Log in to your crypto & digital wallet.</p>
         </div>
 
-        <div class="task-card" style="padding: 20px;">
+        <div class="task-card" style="padding:20px;">
             <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" id="login-email" placeholder="e.g. abubakar@gmail.com">
-            </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="login-password" placeholder="Enter your password">
+                <input type="email" id="login-email" placeholder="e.g. abubakar@gmail.com" autocomplete="email">
             </div>
 
-            <button class="full-action-btn" style="margin-top: 10px;" onclick="doLogin()">LOG IN</button>
-            <button class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);" onclick="showScreen('register-screen')">CREATE NEW ACCOUNT</button>
-            
-            <p id="login-status" style="text-align: center; font-size: 14px; font-weight: bold; color: yellow; margin-top: 15px;"></p>
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password">
+            </div>
+
+            <button class="full-action-btn" style="margin-top:10px;" onclick="doLogin()">LOG IN</button>
+
+            <button class="prompt-btn-cancel" style="width:100%;margin-top:10px;color:var(--cyan);border-color:var(--cyan);" onclick="showAuthPage('register-screen')">
+                CREATE NEW ACCOUNT
+            </button>
+
+            <p id="login-status" style="text-align:center;font-size:14px;font-weight:bold;color:yellow;margin-top:15px;" aria-live="polite"></p>
         </div>
     </div>
 
-    <!-- 0.5 REGISTER SCREEN -->
-    <div id="register-screen" class="page-view" style="padding-top: 50px;">
+    <!-- REGISTRATION SCREEN -->
+    <div id="register-screen" class="page-view" style="padding-top:50px;">
         <div class="header-text">
-            <h1 style="font-size: 32px;">Create Account</h1>
+            <h1 style="font-size:32px;">Create Account</h1>
             <p>Join GuyPay and start trading today.</p>
         </div>
 
-        <div class="task-card" style="padding: 20px;">
+        <div class="task-card" style="padding:20px;">
+
+            <div class="form-group">
+                <label>First Name</label>
+                <input type="text" id="reg-first-name" placeholder="Enter your first name" autocomplete="given-name">
+            </div>
+
+            <div class="form-group">
+                <label>Last Name</label>
+                <input type="text" id="reg-last-name" placeholder="Enter your last name" autocomplete="family-name">
+            </div>
+
             <div class="form-group">
                 <label>Email Address</label>
-                <input type="email" id="reg-email" placeholder="e.g. abubakar@gmail.com">
+                <input type="email" id="reg-email" placeholder="e.g. abubakar@gmail.com" autocomplete="email">
             </div>
-            <div class="form-group">
-                <label>Password</label>
-                <input type="password" id="reg-password" placeholder="Create a strong password">
-            </div>
+
             <div class="form-group">
                 <label>Referral Code (Optional)</label>
                 <input type="text" id="reg-referral" placeholder="Enter referral code">
             </div>
 
-            <button class="full-action-btn" style="margin-top: 10px;" onclick="doSignup()">CREATE ACCOUNT</button>
-            <button class="prompt-btn-cancel" style="width:100%; margin-top:10px;" onclick="showScreen('auth-screen')">BACK TO LOGIN</button>
-            
-            <p id="reg-status" style="text-align: center; font-size: 14px; font-weight: bold; color: yellow; margin-top: 15px;"></p>
+            <div class="form-group">
+                <label>Transaction PIN (4 digits)</label>
+                <input
+                    type="password"
+                    id="reg-pin"
+                    placeholder="Create your 4-digit PIN"
+                    maxlength="4"
+                    inputmode="numeric"
+                    pattern="[0-9]{4}"
+                    autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label>Password</label>
+                <input type="password" id="reg-password" placeholder="Create a strong password" autocomplete="new-password">
+            </div>
+
+            <div class="form-group">
+                <label>Confirm Password</label>
+                <input type="password" id="reg-confirm-password" placeholder="Enter your password again" autocomplete="new-password">
+            </div>
+
+            <div class="form-group" style="display:flex;align-items:flex-start;gap:10px;">
+                <input type="checkbox" id="reg-terms" style="width:18px;height:18px;min-width:18px;margin-top:3px;">
+                <label for="reg-terms" style="font-size:13px;line-height:1.5;">
+                    I agree to GuyPay's
+                    <a href="#" onclick="showTerms();return false;" style="color:var(--cyan);">Terms & Conditions</a>
+                    and Privacy Policy.
+                </label>
+            </div>
+
+            <button class="full-action-btn" style="margin-top:10px;" onclick="doSignup()">
+                CREATE ACCOUNT
+            </button>
+
+            <button class="prompt-btn-cancel" style="width:100%;margin-top:10px;" onclick="showAuthPage('auth-screen')">
+                BACK TO LOGIN
+            </button>
+
+            <p id="reg-status" style="text-align:center;font-size:14px;font-weight:bold;color:yellow;margin-top:15px;" aria-live="polite"></p>
         </div>
     </div>
 
-    <!-- MAIN APP (Hidden until logged in) -->
-    <div class="app" id="main-app" style="display: none;">
-        <!-- 1. HOME SCREEN -->
+    <!-- TERMS SCREEN -->
+    <div id="terms-screen" class="page-view" style="padding-top:50px;">
+        <div class="header-text">
+            <h1>Terms & Conditions</h1>
+            <p>GuyPay Wallet</p>
+        </div>
+
+        <div class="task-card" style="padding:20px;">
+            <h3>Account Registration</h3>
+            <p>Users must provide accurate registration information and protect their account credentials.</p>
+
+            <h3>Account Security</h3>
+            <p>Keep your password and Transaction PIN confidential. Never share them with another person.</p>
+
+            <h3>Transactions</h3>
+            <p>Always verify transaction details and external wallet addresses before confirming a transaction.</p>
+
+            <h3>Privacy</h3>
+            <p>Personal information is handled according to GuyPay's Privacy Policy.</p>
+
+            <p style="color:var(--muted);font-size:12px;margin-top:15px;">
+                These are introductory terms. The complete GuyPay legal terms and Privacy Policy must be published before public launch.
+            </p>
+
+            <button class="full-action-btn" onclick="showAuthPage('register-screen')">BACK TO REGISTRATION</button>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div class="app" id="main-app" style="display:none;">
+
+        <!-- HOME -->
         <main class="page-view active" id="home-screen">
             <div class="header-text">
                 <h1>GuyPay Wallet</h1>
@@ -79,197 +156,549 @@
                     <div class="balance-value" id="naira-balance">0.00</div>
                     <div class="balance-token">NGN</div>
                 </div>
-                <button class="start-mining-btn" style="margin-top: 15px;" onclick="showScreen('deposit-screen')">+ ADD MONEY</button>
+                <button class="start-mining-btn" style="margin-top:15px;" onclick="showScreen('deposit-screen')">
+                    + ADD MONEY
+                </button>
             </div>
 
-            <div class="full-page-header" style="margin-top: 25px;">⚡ SERVICES</div>
+            <div class="full-page-header" style="margin-top:25px;">⚡ SERVICES</div>
+
             <div class="interactive-grid">
                 <button class="action-tile" onclick="showScreen('buy-screen')">
                     <div class="action-tile-icon">₿</div>
-                    <div><div class="action-tile-title">Buy Crypto</div><div class="action-tile-sub">Instant USDT/BTC</div></div>
+                    <div>
+                        <div class="action-tile-title">Buy Crypto</div>
+                        <div class="action-tile-sub">Instant USDT/BTC</div>
+                    </div>
                 </button>
+
                 <button class="action-tile" onclick="showScreen('airtime-screen')">
                     <div class="action-tile-icon">📱</div>
-                    <div><div class="action-tile-title">Airtime</div><div class="action-tile-sub">MTN, Airtel, Glo</div></div>
+                    <div>
+                        <div class="action-tile-title">Airtime</div>
+                        <div class="action-tile-sub">MTN, Airtel, Glo</div>
+                    </div>
                 </button>
+
                 <button class="action-tile" onclick="showScreen('data-screen')">
                     <div class="action-tile-icon">🌐</div>
-                    <div><div class="action-tile-title">Data</div><div class="action-tile-sub">SME & Corporate</div></div>
+                    <div>
+                        <div class="action-tile-title">Data</div>
+                        <div class="action-tile-sub">SME & Corporate</div>
+                    </div>
                 </button>
+
                 <button class="action-tile" onclick="showScreen('history-screen')">
                     <div class="action-tile-icon">🧾</div>
-                    <div><div class="action-tile-title">History</div><div class="action-tile-sub">View receipts</div></div>
+                    <div>
+                        <div class="action-tile-title">History</div>
+                        <div class="action-tile-sub">View receipts</div>
+                    </div>
                 </button>
             </div>
         </main>
 
-        <!-- OTHER SCREENS (Airtime, Data, Deposit, History, Profile) -->
+        <!-- BUY CRYPTO -->
         <main class="page-view" id="buy-screen">
             <div class="full-page-header">₿ BUY CRYPTO</div>
-            <div class="form-group"><label>Select Asset</label><select><option>USDT (BEP20)</option><option>BTC</option></select></div>
-            <div class="form-group"><label>Amount in Naira (₦)</label><input type="number" placeholder="e.g. 5000"></div>
-            <div class="form-group"><label>External Wallet Address</label><input type="text" placeholder="Paste Trust Wallet address"></div>
-            <div class="form-group"><label>Transaction PIN</label><input type="password" placeholder="Enter 4-digit PIN" maxlength="4"></div>
+
+            <div class="form-group">
+                <label>Select Asset</label>
+                <select>
+                    <option>USDT (BEP20)</option>
+                    <option>BTC</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Amount in Naira (₦)</label>
+                <input type="number" placeholder="e.g. 5000">
+            </div>
+
+            <div class="form-group">
+                <label>External Wallet Address</label>
+                <input type="text" placeholder="Paste Trust Wallet address">
+            </div>
+
+            <div class="form-group">
+                <label>Transaction PIN</label>
+                <input type="password" placeholder="Enter 4-digit PIN" maxlength="4" inputmode="numeric">
+            </div>
+
             <button class="full-action-btn">PURCHASE CRYPTO</button>
-            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%;margin-top:10px;">CANCEL</button>
         </main>
 
+        <!-- AIRTIME -->
         <main class="page-view" id="airtime-screen">
             <div class="full-page-header">📱 BUY AIRTIME</div>
-            <div class="form-group"><label>Network</label><select><option>MTN</option><option>Airtel</option></select></div>
-            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="08012345678"></div>
-            <div class="form-group"><label>Amount (₦)</label><input type="number" placeholder="e.g. 500"></div>
+
+            <div class="form-group">
+                <label>Network</label>
+                <select>
+                    <option>MTN</option>
+                    <option>Airtel</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="08012345678">
+            </div>
+
+            <div class="form-group">
+                <label>Amount (₦)</label>
+                <input type="number" placeholder="e.g. 500">
+            </div>
+
             <button class="full-action-btn">BUY AIRTIME</button>
-            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%;margin-top:10px;">CANCEL</button>
         </main>
 
+        <!-- DATA -->
         <main class="page-view" id="data-screen">
             <div class="full-page-header">🌐 BUY DATA</div>
-            <div class="form-group"><label>Network</label><select><option>MTN</option><option>Airtel</option></select></div>
-            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="08012345678"></div>
-            <div class="form-group"><label>Plan</label><select><option>1GB - ₦300</option><option>2GB - ₦600</option></select></div>
+
+            <div class="form-group">
+                <label>Network</label>
+                <select>
+                    <option>MTN</option>
+                    <option>Airtel</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="08012345678">
+            </div>
+
+            <div class="form-group">
+                <label>Plan</label>
+                <select>
+                    <option>1GB - ₦300</option>
+                    <option>2GB - ₦600</option>
+                </select>
+            </div>
+
             <button class="full-action-btn">BUY DATA</button>
-            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%;margin-top:10px;">CANCEL</button>
         </main>
 
+        <!-- DEPOSIT -->
         <main class="page-view" id="deposit-screen">
             <div class="full-page-header">💰 FUND WALLET</div>
-            <div class="task-card" style="padding: 20px;">
-                <p style="color:var(--muted); font-size: 12px;">Account Number</p>
-                <p style="font-weight: 900; font-size: 24px; color: var(--cyan);">Loading...</p>
+
+            <div class="task-card" style="padding:20px;">
+                <p style="color:var(--muted);font-size:12px;">Account Number</p>
+                <p style="font-weight:900;font-size:24px;color:var(--cyan);">Loading...</p>
             </div>
+
             <button onclick="showScreen('home-screen')" class="full-action-btn">I HAVE SENT THE MONEY</button>
         </main>
 
+        <!-- HISTORY -->
         <main class="page-view" id="history-screen">
             <div class="full-page-header">🕒 HISTORY</div>
-            <div class="task-card" style="padding: 30px; text-align: center;">
-                <div style="font-weight: 900;">No Transactions Yet</div>
+
+            <div class="task-card" style="padding:30px;text-align:center;">
+                <div style="font-weight:900;">No Transactions Yet</div>
             </div>
         </main>
 
+        <!-- PROFILE -->
         <main class="page-view" id="profile-screen">
             <div class="full-page-header">👤 PROFILE</div>
+
             <div class="profile-header-card">
                 <div class="profile-avatar">👤</div>
-                <div class="profile-name">User</div>
+                <div class="profile-name" id="profile-name">User</div>
                 <div class="profile-username" id="profile-email">@email</div>
             </div>
-            <div class="profile-menu-item" onclick="handleLogout()" style="border-color:rgba(248,113,113,.3);">
-                <div class="profile-menu-left"><span class="profile-menu-icon">🚪</span><span class="profile-menu-title" style="color:var(--red);">Log Out</span></div>
+
+            <!-- PIN SETUP -->
+            <div class="task-card" style="padding:20px;margin-top:15px;">
+                <h3 style="margin-top:0;">Transaction PIN</h3>
+                <p style="font-size:13px;color:var(--muted);">
+                    Set your secure 4-digit Transaction PIN. It will be stored as a protected hash.
+                </p>
+
+                <div class="form-group">
+                    <label>Create Transaction PIN</label>
+                    <input type="password" id="profile-pin" maxlength="4" inputmode="numeric" placeholder="Enter 4 digits" autocomplete="new-password">
+                </div>
+
+                <button class="full-action-btn" onclick="createTransactionPin()">SET TRANSACTION PIN</button>
+
+                <p id="pin-status" style="text-align:center;font-size:13px;margin-top:12px;" aria-live="polite"></p>
+            </div>
+
+            <div class="profile-menu-item" onclick="handleLogout()" style="border-color:rgba(248,113,113,.3);margin-top:15px;">
+                <div class="profile-menu-left">
+                    <span class="profile-menu-icon">🚪</span>
+                    <span class="profile-menu-title" style="color:var(--red);">Log Out</span>
+                </div>
             </div>
         </main>
     </div>
 
     <!-- BOTTOM NAVIGATION -->
-    <nav class="bottom-nav" id="bottom-nav" style="display: none;">
-        <button class="nav-item active" onclick="showScreen('home-screen', this)"><span class="nav-icon">🏠</span>Home</button>
-        <button class="nav-item" onclick="showScreen('airtime-screen', this)"><span class="nav-icon">📱</span>Airtime</button>
-        <button class="nav-item" onclick="showScreen('history-screen', this)"><span class="nav-icon">🕒</span>History</button>
-        <button class="nav-item" onclick="showScreen('profile-screen', this)"><span class="nav-icon">👤</span>Profile</button>
+    <nav class="bottom-nav" id="bottom-nav" style="display:none;">
+        <button class="nav-item active" onclick="showScreen('home-screen',this)">
+            <span class="nav-icon">🏠</span>Home
+        </button>
+
+        <button class="nav-item" onclick="showScreen('airtime-screen',this)">
+            <span class="nav-icon">📱</span>Airtime
+        </button>
+
+        <button class="nav-item" onclick="showScreen('history-screen',this)">
+            <span class="nav-icon">🕒</span>History
+        </button>
+
+        <button class="nav-item" onclick="showScreen('profile-screen',this)">
+            <span class="nav-icon">👤</span>Profile
+        </button>
     </nav>
 
-    <!-- ALL JAVASCRIPT HERE -->
+    <!-- SUPABASE AND APPLICATION LOGIC -->
     <script>
         const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
         const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF";
+
         const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-        function showScreen(screenId) {
-            document.querySelectorAll('.page-view').forEach(s => s.classList.remove('active'));
-            document.getElementById(screenId).classList.add('active');
+        let currentUser = null;
+
+        // STATUS MESSAGE
+        function setStatus(id, message, color = "yellow") {
+            const element = document.getElementById(id);
+            if (!element) return;
+
+            element.style.color = color;
+            element.innerText = message;
         }
 
-        function showMainApp(email) {
-            document.getElementById('auth-screen').style.display = 'none';
-            document.getElementById('register-screen').style.display = 'none';
-            document.getElementById('main-app').style.display = 'block';
-            document.getElementById('bottom-nav').style.display = 'grid';
-            document.getElementById('user-email-display').innerText = email;
-            document.getElementById('profile-email').innerText = "@" + email.split('@')[0];
+        // AUTH SCREEN NAVIGATION
+        function showAuthPage(screenId) {
+            document.querySelectorAll(".page-view").forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            document.getElementById("auth-screen").style.display =
+                screenId === "auth-screen" ? "block" : "none";
+
+            document.getElementById("register-screen").style.display =
+                screenId === "register-screen" ? "block" : "none";
+
+            document.getElementById("terms-screen").style.display =
+                screenId === "terms-screen" ? "block" : "none";
+
+            document.getElementById(screenId).classList.add("active");
+
+            document.getElementById("main-app").style.display = "none";
+            document.getElementById("bottom-nav").style.display = "none";
         }
 
+        function showTerms() {
+            showAuthPage("terms-screen");
+        }
+
+        // MAIN SCREEN NAVIGATION
+        function showScreen(screenId, navButton = null) {
+            document.querySelectorAll("#main-app .page-view").forEach(screen => {
+                screen.classList.remove("active");
+            });
+
+            const target = document.getElementById(screenId);
+
+            if (!target) return;
+
+            target.classList.add("active");
+
+            document.querySelectorAll(".nav-item").forEach(button => {
+                button.classList.remove("active");
+            });
+
+            if (navButton) {
+                navButton.classList.add("active");
+            } else {
+                const matchingButton = Array.from(
+                    document.querySelectorAll(".nav-item")
+                ).find(button => button.getAttribute("onclick")?.includes(screenId));
+
+                if (matchingButton) matchingButton.classList.add("active");
+            }
+        }
+
+        // SHOW MAIN APP
+        async function showMainApp(user) {
+            currentUser = user;
+
+            document.getElementById("auth-screen").style.display = "none";
+            document.getElementById("register-screen").style.display = "none";
+            document.getElementById("terms-screen").style.display = "none";
+
+            document.getElementById("main-app").style.display = "block";
+            document.getElementById("bottom-nav").style.display = "grid";
+
+            document.getElementById("user-email-display").innerText = user.email || "Welcome back!";
+
+            document.getElementById("profile-email").innerText =
+                "@" + (user.email || "").split("@")[0];
+
+            const firstName = user.user_metadata?.first_name || "";
+            const lastName = user.user_metadata?.last_name || "";
+
+            document.getElementById("profile-name").innerText =
+                (firstName + " " + lastName).trim() || "User";
+
+            showScreen("home-screen");
+        }
+
+        // SHOW LOGIN
         function showAuthScreen() {
-            document.getElementById('auth-screen').style.display = 'block';
-            document.getElementById('register-screen').style.display = 'none';
-            document.getElementById('main-app').style.display = 'none';
-            document.getElementById('bottom-nav').style.display = 'none';
+            currentUser = null;
+            showAuthPage("auth-screen");
         }
 
         // REGISTER
         async function doSignup() {
-            const email = document.getElementById('reg-email').value;
-            const password = document.getElementById('reg-password').value;
-            const status = document.getElementById('reg-status');
+            const firstName = document.getElementById("reg-first-name").value.trim();
+            const lastName = document.getElementById("reg-last-name").value.trim();
+            const email = document.getElementById("reg-email").value.trim().toLowerCase();
+            const referral = document.getElementById("reg-referral").value.trim();
+            const pin = document.getElementById("reg-pin").value;
+            const password = document.getElementById("reg-password").value;
+            const confirmPassword = document.getElementById("reg-confirm-password").value;
+            const acceptedTerms = document.getElementById("reg-terms").checked;
 
-            if (!email || !password) {
-                status.style.color = "red";
-                status.innerText = "Please fill in all fields.";
+            if (!firstName || !lastName || !email || !password || !confirmPassword || !pin) {
+                setStatus("reg-status", "Please complete all required fields.", "red");
                 return;
             }
 
-            status.style.color = "yellow";
-            status.innerText = "Connecting to Supabase...";
+            if (!/^\S+@\S+\.\S+$/.test(email)) {
+                setStatus("reg-status", "Enter a valid email address.", "red");
+                return;
+            }
+
+            if (!/^\d{4}$/.test(pin)) {
+                setStatus("reg-status", "Transaction PIN must contain exactly 4 digits.", "red");
+                return;
+            }
+
+            if (password.length < 8) {
+                setStatus("reg-status", "Password must contain at least 8 characters.", "red");
+                return;
+            }
+
+            if (password !== confirmPassword) {
+                setStatus("reg-status", "Passwords do not match.", "red");
+                return;
+            }
+
+            if (!acceptedTerms) {
+                setStatus("reg-status", "Please accept the Terms & Conditions.", "red");
+                return;
+            }
+
+            setStatus("reg-status", "Creating your GuyPay account...");
 
             try {
-                const { data, error } = await db.auth.signUp({ email, password });
+                const { data, error } = await db.auth.signUp({
+                    email,
+                    password,
+                    options: {
+                        data: {
+                            first_name: firstName,
+                            last_name: lastName,
+                            referral_code: referral || null,
+                            terms_accepted: true
+                        }
+                    }
+                });
 
                 if (error) {
-                    status.style.color = "red";
-                    status.innerText = "Error: " + error.message;
-                } else {
-                    status.style.color = "green";
-                    status.innerText = "Success! Logging you in...";
-                    setTimeout(() => showMainApp(data.user.email), 1000);
+                    setStatus("reg-status", "Registration failed: " + error.message, "red");
+                    return;
                 }
-            } catch (err) {
-                status.style.color = "red";
-                status.innerText = "System Error: " + err.message;
+
+                if (!data.user) {
+                    setStatus("reg-status", "Account creation could not be confirmed. Please try again.", "red");
+                    return;
+                }
+
+                // If Supabase returns an authenticated session,
+                // create the PIN immediately through the protected function.
+                if (data.session) {
+                    const { data: pinData, error: pinError } =
+                        await db.functions.invoke("guypay-pin", {
+                            body: {
+                                action: "set_pin",
+                                pin: pin
+                            }
+                        });
+
+                    if (pinError || !pinData?.success) {
+                        setStatus(
+                            "reg-status",
+                            "Account created, but PIN setup needs attention. Log in and set it from Profile.",
+                            "orange"
+                        );
+                        return;
+                    }
+
+                    setStatus("reg-status", "Account and Transaction PIN created successfully!", "green");
+
+                    setTimeout(() => showMainApp(data.user), 1200);
+                } else {
+                    // Email confirmation is enabled.
+                    // Never store the unverified user's PIN in browser storage.
+                    document.getElementById("reg-pin").value = "";
+
+                    setStatus(
+                        "reg-status",
+                        "Account created! Check your email and confirm your address. Then log in and set your Transaction PIN from Profile.",
+                        "green"
+                    );
+                }
+
+            } catch (error) {
+                console.error("Signup error:", error);
+                setStatus("reg-status", "System error: " + error.message, "red");
             }
         }
 
         // LOGIN
         async function doLogin() {
-            const email = document.getElementById('login-email').value;
-            const password = document.getElementById('login-password').value;
-            const status = document.getElementById('login-status');
+            const email = document.getElementById("login-email").value.trim().toLowerCase();
+            const password = document.getElementById("login-password").value;
 
             if (!email || !password) {
-                status.style.color = "red";
-                status.innerText = "Please fill in all fields.";
+                setStatus("login-status", "Please enter your email and password.", "red");
                 return;
             }
 
-            status.style.color = "yellow";
-            status.innerText = "Checking credentials...";
+            setStatus("login-status", "Connecting to GuyPay...");
 
             try {
-                const { data, error } = await db.auth.signInWithPassword({ email, password });
+                const { data, error } = await db.auth.signInWithPassword({
+                    email,
+                    password
+                });
 
                 if (error) {
-                    status.style.color = "red";
-                    status.innerText = "Error: " + error.message;
-                } else {
-                    status.style.color = "green";
-                    status.innerText = "Success!";
-                    setTimeout(() => showMainApp(data.user.email), 500);
+                    setStatus("login-status", "Login failed: " + error.message, "red");
+                    return;
                 }
-            } catch (err) {
-                status.style.color = "red";
-                status.innerText = "System Error: " + err.message;
+
+                if (!data.user?.email_confirmed_at) {
+                    await db.auth.signOut();
+                    setStatus("login-status", "Please confirm your email before logging in.", "red");
+                    return;
+                }
+
+                setStatus("login-status", "Login successful!", "green");
+
+                setTimeout(() => showMainApp(data.user), 500);
+
+            } catch (error) {
+                console.error("Login error:", error);
+                setStatus("login-status", "System error: " + error.message, "red");
             }
         }
 
-        async function handleLogout() {
-            await db.auth.signOut();
-            showAuthScreen();
+        // CREATE TRANSACTION PIN AFTER EMAIL CONFIRMATION
+        async function createTransactionPin() {
+            const pin = document.getElementById("profile-pin").value;
+
+            if (!/^\d{4}$/.test(pin)) {
+                setStatus("pin-status", "Enter exactly 4 digits.", "red");
+                return;
+            }
+
+            setStatus("pin-status", "Securing your Transaction PIN...");
+
+            try {
+                const { data, error } = await db.functions.invoke("guypay-pin", {
+                    body: {
+                        action: "set_pin",
+                        pin: pin
+                    }
+                });
+
+                if (error) {
+                    const errorMessage = error.message || "PIN setup failed.";
+
+                    if (errorMessage.includes("409") || errorMessage.toLowerCase().includes("already")) {
+                        setStatus("pin-status", "A Transaction PIN already exists for this account.", "red");
+                    } else {
+                        setStatus("pin-status", "PIN setup failed: " + errorMessage, "red");
+                    }
+                    return;
+                }
+
+                if (!data?.success) {
+                    setStatus("pin-status", data?.error || "Could not create PIN.", "red");
+                    return;
+                }
+
+                document.getElementById("profile-pin").value = "";
+
+                setStatus("pin-status", "Your Transaction PIN has been created successfully!", "green");
+
+            } catch (error) {
+                console.error("PIN setup error:", error);
+                setStatus("pin-status", "System error: " + error.message, "red");
+            }
         }
 
-        // CHECK SESSION ON LOAD
-        db.auth.getSession().then(({ data: { session } }) => {
-            if (session) showMainApp(session.user.email);
-            else showAuthScreen();
+        // LOGOUT
+        async function handleLogout() {
+            try {
+                await db.auth.signOut();
+                showAuthScreen();
+            } catch (error) {
+                alert("Could not log out: " + error.message);
+            }
+        }
+
+        // CHECK EXISTING SESSION
+        async function checkSession() {
+            try {
+                const { data, error } = await db.auth.getSession();
+
+                if (error) throw error;
+
+                const session = data.session;
+
+                if (session?.user) {
+                    if (!session.user.email_confirmed_at) {
+                        await db.auth.signOut();
+                        showAuthScreen();
+                        return;
+                    }
+
+                    await showMainApp(session.user);
+                } else {
+                    showAuthScreen();
+                }
+
+            } catch (error) {
+                console.error("Session error:", error);
+                showAuthScreen();
+            }
+        }
+
+        // HANDLE AUTH STATE CHANGES
+        db.auth.onAuthStateChange((event, session) => {
+            if (event === "SIGNED_OUT") {
+                showAuthScreen();
+            }
         });
+
+        // START APPLICATION
+        checkSession();
     </script>
 </body>
 </html>
