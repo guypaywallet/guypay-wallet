@@ -14,24 +14,26 @@ function showScreen(screenId, btnElement) {
     if (app) app.scrollTop = 0;
 }
 
+// 2. Handle the Deposit Button
+document.getElementById('btn-deposit').addEventListener('click', () => {
+    showScreen('deposit-screen');
+});
+
 // ==========================================
 // SUPABASE AUTHENTICATION LOGIC
 // ==========================================
 
-// Your actual Supabase details
 const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF"; 
+const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF";
 
-const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+// FIX: Changed variable name to supabaseClient to avoid conflict
+const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-// Check if user is already logged in when they open the app
 async function checkUserSession() {
-    const { data: { session } } = await supabase.auth.getSession();
+    const { data: { session } } = await supabaseClient.auth.getSession();
     if (session) {
-        // User is logged in
         showMainApp(session.user.email);
     } else {
-        // User is NOT logged in
         showAuthScreen();
     }
 }
@@ -41,7 +43,6 @@ function showMainApp(email) {
     document.getElementById('main-app').style.display = 'block';
     document.getElementById('bottom-nav').style.display = 'grid';
     
-    // Update UI with user's email
     document.getElementById('user-email-display').innerText = email;
     document.getElementById('profile-email').innerText = "@" + email.split('@')[0];
 }
@@ -63,7 +64,7 @@ document.getElementById('btn-login').addEventListener('click', async () => {
     btn.innerText = "LOGGING IN...";
     btn.disabled = true;
 
-    const { data, error } = await supabase.auth.signInWithPassword({
+    const { data, error } = await supabaseClient.auth.signInWithPassword({
         email: email,
         password: password,
     });
@@ -89,7 +90,7 @@ document.getElementById('btn-signup').addEventListener('click', async () => {
     btn.innerText = "CREATING ACCOUNT...";
     btn.disabled = true;
 
-    const { data, error } = await supabase.auth.signUp({
+    const { data, error } = await supabaseClient.auth.signUp({
         email: email,
         password: password,
     });
@@ -97,8 +98,9 @@ document.getElementById('btn-signup').addEventListener('click', async () => {
     if (error) {
         alert("Signup failed: " + error.message);
     } else {
-        alert("Account created! You can now log in (or you might be logged in automatically).");
+        alert("Account created! Logging you in...");
         if (data.session) showMainApp(data.user.email);
+        else alert("Please check your email to confirm your account.");
     }
 
     btn.innerText = "CREATE NEW ACCOUNT";
@@ -107,21 +109,16 @@ document.getElementById('btn-signup').addEventListener('click', async () => {
 
 // Logout Button
 async function handleLogout() {
-    await supabase.auth.signOut();
+    await supabaseClient.auth.signOut();
     showAuthScreen();
 }
 
 // Run the session check when the page loads
-checkUserSession();
-
-
-// ==========================================
-// APP FUNCTIONALITY (Deposit & Buy)
-// ==========================================
-document.getElementById('btn-deposit').addEventListener('click', () => {
-    showScreen('deposit-screen');
+window.addEventListener('DOMContentLoaded', () => {
+    checkUserSession();
 });
 
+// 3. Handle the Buy Crypto Button (Placeholder for now)
 document.getElementById('btn-buy-crypto').addEventListener('click', async () => {
     alert("Backend not connected yet! We will connect this to Quidax soon.");
 });
