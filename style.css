@@ -18,6 +18,9 @@ button { font: inherit; cursor: pointer; border: none; }
 button:active { transform: scale(.98); }
 input, select { font: inherit; }
 
+/* =========================================================
+   APP STYLES
+========================================================= */
 .app {
     max-width: 480px; height: 100vh; height: 100dvh; margin: auto;
     padding-bottom: 85px; position: relative; overflow-y: auto;
@@ -111,10 +114,17 @@ input, select { font: inherit; }
 .nav-icon { font-size: 18px; }
 .nav-item.active { color: var(--cyan); }
 
+
 /* =========================================================
    LANDING PAGE STYLES
 ========================================================= */
-.landing-body { background-color: var(--bg); color: var(--text); height: auto; overflow-y: auto; }
+.landing-body { 
+    background-color: var(--bg); 
+    color: var(--text); 
+    height: auto; 
+    overflow-y: auto; /* This allows scrolling */
+    min-height: 100vh;
+}
 .hero-section { display: flex; flex-direction: column; padding: 40px 20px; text-align: center; max-width: 480px; margin: 0 auto; }
 .hero-content h1 { font-size: 32px; font-weight: 900; line-height: 1.2; margin-bottom: 15px; }
 .hero-content .highlight { color: var(--cyan); }
@@ -122,17 +132,6 @@ input, select { font: inherit; }
 .hero-btn { display: inline-block; background: linear-gradient(90deg, #0284c7, #38bdf8); color: #fff; text-decoration: none; padding: 16px 30px; border-radius: 14px; font-size: 16px; font-weight: 900; box-shadow: 0 4px 20px rgba(56,189,248,.4); margin-bottom: 20px; }
 .hero-btn:active { transform: scale(0.98); }
 .trust-badges { display: flex; justify-content: center; gap: 15px; font-size: 10px; color: var(--muted); font-weight: 700; }
-.features-section { padding: 40px 20px; max-width: 480px; margin: 0 auto; }
-.features-section h2 { text-align: center; font-size: 24px; margin-bottom: 25px; color: #fff; }
-.feature-grid { display: flex; flex-direction: column; gap: 15px; }
-.feature-card { background: linear-gradient(145deg, #0d1520, #080d14); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; }
-.feature-icon { font-size: 28px; margin-bottom: 10px; }
-.feature-card h3 { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 8px; }
-.feature-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
-.landing-footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 30px; }
-.landing-footer p { font-size: 11px; color: var(--muted); margin-bottom: 5px; }/* =========================================================
-   NEW LANDING PAGE STYLES (Header, Crypto, Networks)
-========================================================= */
 
 /* Header */
 .landing-header {
@@ -169,3 +168,16 @@ input, select { font: inherit; }
 
 /* Hero Actions */
 .hero-actions { display: flex; flex-direction: column; align-items: center; margin-bottom: 20px; }
+
+/* Features Section */
+.features-section { padding: 40px 20px; max-width: 480px; margin: 0 auto; }
+.features-section h2 { text-align: center; font-size: 24px; margin-bottom: 25px; color: #fff; }
+.feature-grid { display: flex; flex-direction: column; gap: 15px; }
+.feature-card { background: linear-gradient(145deg, #0d1520, #080d14); border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; align-items: flex-start; }
+.feature-icon { font-size: 28px; margin-bottom: 10px; }
+.feature-card h3 { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 8px; }
+.feature-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* Footer */
+.landing-footer { text-align: center; padding: 30px 20px; border-top: 1px solid var(--border); margin-top: 30px; }
+.landing-footer p { font-size: 11px; color: var(--muted); margin-bottom: 5px; }
