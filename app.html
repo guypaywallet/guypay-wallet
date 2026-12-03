@@ -345,6 +345,15 @@ const NETWORK_NAMES = {
     PI:"Pi Mainnet"
 };
 
+// ADDRESS REGEX PATTERNS FOR VALIDATION
+const ADDRESS_PATTERNS = {
+    TRC20: /^T[a-zA-Z0-9]{33}$/,
+    BEP20: /^0x[a-fA-F0-9]{40}$/,
+    ARBITRUM: /^0x[a-fA-F0-9]{40}$/,
+    TON: /^(EQ|UQ)[a-zA-Z0-9_-]{46}$/,
+    PI: /^G[a-zA-Z0-9]{55}$/
+};
+
 function setStatus(id,message,color="yellow"){
     const el=document.getElementById(id);
     if(el){el.style.color=color;el.innerText=message;}
@@ -494,6 +503,13 @@ function getCryptoPurchaseDetails(){
 
     if(!Number.isFinite(amount)||amount<1500)throw new Error("Minimum purchase amount is ₦1,500.");
     if(!address)throw new Error("Please enter your destination wallet address.");
+    
+    // NEW: ADDRESS FORMAT VALIDATION
+    const pattern = ADDRESS_PATTERNS[network];
+    if (pattern && !pattern.test(address)) {
+        throw new Error(`Invalid address format for ${NETWORK_NAMES[network]}. Please double-check and paste the correct wallet address.`);
+    }
+
     if(!market||!Number.isFinite(market.priceNGN)||market.priceNGN<=0)throw new Error("Live market price is unavailable. Please try again.");
     if(!asset.networks.includes(network))throw new Error("Please select a valid network for this coin.");
 
@@ -518,11 +534,6 @@ function previewCryptoPurchase(){
     }
 }
 
-/*
- * SECURITY STEP:
- * The PIN is sent only to the deployed guypay-pin Edge Function.
- * No PIN is stored in localStorage or in a purchase record.
- */
 async function authorizeCryptoPurchase(){
     const button=document.getElementById("crypto-authorize-btn");
     const pin=document.getElementById("crypto-transaction-pin").value;
@@ -876,12 +887,13 @@ async function handleLogout(){
     }
 }
 
-/* EXISTING SESSION */
+/* EXISTING SESSION & URL ROUTING */
 async function checkSession(){
     try{
         const {data,error}=await db.auth.getSession();
         if(error)throw error;
         const user=data.session?.user;
+        
         if(user){
             if(!user.email_confirmed_at){
                 await db.auth.signOut();
@@ -890,7 +902,13 @@ async function checkSession(){
             }
             await showMainApp(user);
         }else{
-            showAuthScreen();
+            // NEW: Check if URL says ?mode=register (from landing page)
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('mode') === 'register') {
+                showAuthPage('register-screen');
+            } else {
+                showAuthScreen();
+            }
         }
     }catch(error){
         console.error("Session error:",error);
