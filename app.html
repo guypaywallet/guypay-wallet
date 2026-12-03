@@ -6,8 +6,12 @@
     <meta name="theme-color" content="#05080c">
     <title>GuyPay Wallet App</title>
     <link rel="stylesheet" href="style.css">
-    <!-- Supabase Library -->
+    
+    <!-- Load Supabase Library -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <!-- Load our custom script AFTER Supabase is loaded -->
+    <script src="app.js" defer></script>
 </head>
 <body>
 
@@ -30,8 +34,9 @@
                 <input type="password" id="auth-password" placeholder="Enter a strong password">
             </div>
 
-            <button id="btn-login" class="full-action-btn" style="margin-top: 10px;">LOG IN</button>
-            <button id="btn-signup" class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);">CREATE NEW ACCOUNT</button>
+            <!-- Added onclick functions directly here -->
+            <button id="btn-login" class="full-action-btn" style="margin-top: 10px;" onclick="window.doLogin()">LOG IN</button>
+            <button id="btn-signup" class="prompt-btn-cancel" style="width:100%; margin-top:10px; color: var(--cyan); border-color: var(--cyan);" onclick="window.doSignup()">CREATE NEW ACCOUNT</button>
         </div>
         
         <p style="text-align: center; margin-top: 20px; font-size: 11px; color: var(--muted);">
@@ -58,34 +63,34 @@
                     <div class="balance-value" id="naira-balance">0.00</div>
                     <div class="balance-token">NGN</div>
                 </div>
-                <button id="btn-deposit" class="start-mining-btn" style="margin-top: 15px;">+ ADD MONEY</button>
+                <button id="btn-deposit" class="start-mining-btn" style="margin-top: 15px;" onclick="window.showScreen('deposit-screen')">+ ADD MONEY</button>
             </div>
 
             <!-- Services Grid -->
             <div class="full-page-header" style="margin-top: 25px;">⚡ SERVICES</div>
             <div class="interactive-grid">
-                <button class="action-tile" onclick="showScreen('buy-screen')">
+                <button class="action-tile" onclick="window.showScreen('buy-screen')">
                     <div class="action-tile-icon">₿</div>
                     <div>
                         <div class="action-tile-title">Buy Crypto</div>
                         <div class="action-tile-sub">Instant USDT/BTC</div>
                     </div>
                 </button>
-                <button class="action-tile" onclick="showScreen('airtime-screen')">
+                <button class="action-tile" onclick="window.showScreen('airtime-screen')">
                     <div class="action-tile-icon">📱</div>
                     <div>
                         <div class="action-tile-title">Airtime</div>
                         <div class="action-tile-sub">MTN, Airtel, Glo</div>
                     </div>
                 </button>
-                <button class="action-tile" onclick="showScreen('data-screen')">
+                <button class="action-tile" onclick="window.showScreen('data-screen')">
                     <div class="action-tile-icon">🌐</div>
                     <div>
                         <div class="action-tile-title">Data</div>
                         <div class="action-tile-sub">SME & Corporate</div>
                     </div>
                 </button>
-                <button class="action-tile" onclick="showScreen('history-screen')">
+                <button class="action-tile" onclick="window.showScreen('history-screen')">
                     <div class="action-tile-icon">🧾</div>
                     <div>
                         <div class="action-tile-title">History</div>
@@ -120,8 +125,8 @@
                 <input type="password" id="tx-pin" placeholder="Enter 4-digit PIN" maxlength="4">
             </div>
 
-            <button id="btn-buy-crypto" class="full-action-btn">PURCHASE CRYPTO</button>
-            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+            <button id="btn-buy-crypto" class="full-action-btn" onclick="window.buyCrypto()">PURCHASE CRYPTO</button>
+            <button onclick="window.showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
         </main>
 
         <!-- 3. AIRTIME SCREEN -->
@@ -140,7 +145,7 @@
                 <input type="number" placeholder="e.g. 500">
             </div>
             <button class="full-action-btn">BUY AIRTIME</button>
-            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+            <button onclick="window.showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
         </main>
 
         <!-- 4. DATA SCREEN -->
@@ -159,7 +164,7 @@
                 <select><option>1GB - ₦300 (30 Days)</option><option>2GB - ₦600 (30 Days)</option></select>
             </div>
             <button class="full-action-btn">BUY DATA</button>
-            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
+            <button onclick="window.showScreen('home-screen')" class="prompt-btn-cancel" style="width:100%; margin-top:10px;">CANCEL</button>
         </main>
 
         <!-- 5. DEPOSIT SCREEN -->
@@ -176,7 +181,7 @@
                 <p style="color:var(--muted); font-size: 12px; margin-bottom: 5px;">Account Name</p>
                 <p style="font-weight: 900; font-size: 16px;">GuyPay / Abubakar</p>
             </div>
-            <button onclick="showScreen('home-screen')" class="full-action-btn">I HAVE SENT THE MONEY</button>
+            <button onclick="window.showScreen('home-screen')" class="full-action-btn">I HAVE SENT THE MONEY</button>
         </main>
 
         <!-- 6. HISTORY SCREEN -->
@@ -207,7 +212,7 @@
                 <div class="profile-menu-left"><span class="profile-menu-icon">💬</span><span class="profile-menu-title">Chat Support</span></div>
                 <span class="profile-menu-arrow">›</span>
             </div>
-            <div class="profile-menu-item" onclick="handleLogout()" style="border-color:rgba(248,113,113,.3);">
+            <div class="profile-menu-item" onclick="window.handleLogout()" style="border-color:rgba(248,113,113,.3);">
                 <div class="profile-menu-left"><span class="profile-menu-icon">🚪</span><span class="profile-menu-title" style="color:var(--red);">Log Out</span></div>
                 <span class="profile-menu-arrow" style="color:var(--red);">›</span>
             </div>
@@ -216,12 +221,11 @@
 
     <!-- BOTTOM NAVIGATION -->
     <nav class="bottom-nav" id="bottom-nav" style="display: none;">
-        <button class="nav-item active" onclick="showScreen('home-screen', this)"><span class="nav-icon">🏠</span>Home</button>
-        <button class="nav-item" onclick="showScreen('airtime-screen', this)"><span class="nav-icon">📱</span>Airtime</button>
-        <button class="nav-item" onclick="showScreen('history-screen', this)"><span class="nav-icon">🕒</span>History</button>
-        <button class="nav-item" onclick="showScreen('profile-screen', this)"><span class="nav-icon">👤</span>Profile</button>
+        <button class="nav-item active" onclick="window.showScreen('home-screen', this)"><span class="nav-icon">🏠</span>Home</button>
+        <button class="nav-item" onclick="window.showScreen('airtime-screen', this)"><span class="nav-icon">📱</span>Airtime</button>
+        <button class="nav-item" onclick="window.showScreen('history-screen', this)"><span class="nav-icon">🕒</span>History</button>
+        <button class="nav-item" onclick="window.showScreen('profile-screen', this)"><span class="nav-icon">👤</span>Profile</button>
     </nav>
 
-    <script src="app.js"></script>
 </body>
 </html>
