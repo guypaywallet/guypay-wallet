@@ -1,63 +1,61 @@
-// Wait for the HTML to fully load before running any code
-document.addEventListener('DOMContentLoaded', () => {
+// DEBUG: Show errors on screen
+window.onerror = function(message, source, lineno, colno, error) {
+    const debugBox = document.getElementById('debug-box');
+    const debugText = document.getElementById('debug-text');
+    if(debugBox && debugText) {
+        debugBox.style.display = 'block';
+        debugText.innerText = message + " (Line " + lineno + ")";
+    }
+    return false;
+};
 
-    // 1. Function to switch between screens and highlight active tab
-    window.showScreen = function(screenId, btnElement) {
-        document.querySelectorAll('.page-view').forEach(screen => {
-            screen.classList.remove('active');
-        });
-        document.getElementById(screenId).classList.add('active');
+// Define Supabase details
+const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF";
 
-        if (btnElement) {
-            document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
-            btnElement.classList.add('active');
-        }
+// Initialize Supabase (Using a different name to avoid conflicts)
+let supabaseClient;
+try {
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+} catch (e) {
+    document.getElementById('debug-box').style.display = 'block';
+    document.getElementById('debug-text').innerText = "Supabase Init Error: " + e.message;
+}
 
-        const app = document.querySelector('.app');
-        if (app) app.scrollTop = 0;
-    };
-
-    // 2. Handle the Deposit Button
-    document.getElementById('btn-deposit').addEventListener('click', () => {
-        window.showScreen('deposit-screen');
+// --- SCREEN NAVIGATION ---
+window.showScreen = function(screenId, btnElement) {
+    document.querySelectorAll('.page-view').forEach(screen => {
+        screen.classList.remove('active');
     });
+    document.getElementById(screenId).classList.add('active');
 
-    // ==========================================
-    // SUPABASE AUTHENTICATION LOGIC
-    // ==========================================
-    const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF";
+    if (btnElement) {
+        document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+        btnElement.classList.add('active');
+    }
+
+    const app = document.querySelector('.app');
+    if (app) app.scrollTop = 0;
+};
+
+function showMainApp(email) {
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('main-app').style.display = 'block';
+    document.getElementById('bottom-nav').style.display = 'grid';
     
-    // Initialize Supabase
-    const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+    document.getElementById('user-email-display').innerText = email;
+    document.getElementById('profile-email').innerText = "@" + email.split('@')[0];
+}
 
-    // Check if user is already logged in
-    async function checkUserSession() {
-        const { data: { session } } = await supabaseClient.auth.getSession();
-        if (session) {
-            showMainApp(session.user.email);
-        } else {
-            showAuthScreen();
-        }
-    }
+function showAuthScreen() {
+    document.getElementById('auth-screen').style.display = 'block';
+    document.getElementById('main-app').style.display = 'none';
+    document.getElementById('bottom-nav').style.display = 'none';
+}
 
-    function showMainApp(email) {
-        document.getElementById('auth-screen').style.display = 'none';
-        document.getElementById('main-app').style.display = 'block';
-        document.getElementById('bottom-nav').style.display = 'grid';
-        
-        document.getElementById('user-email-display').innerText = email;
-        document.getElementById('profile-email').innerText = "@" + email.split('@')[0];
-    }
-
-    function showAuthScreen() {
-        document.getElementById('auth-screen').style.display = 'block';
-        document.getElementById('main-app').style.display = 'none';
-        document.getElementById('bottom-nav').style.display = 'none';
-    }
-
-    // Login Button
-    document.getElementById('btn-login').addEventListener('click', async () => {
+// --- AUTHENTICATION ACTIONS ---
+window.doLogin = async function() {
+    try {
         const email = document.getElementById('auth-email').value;
         const password = document.getElementById('auth-password').value;
         const btn = document.getElementById('btn-login');
@@ -80,10 +78,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
         btn.innerText = "LOG IN";
         btn.disabled = false;
-    });
+    } catch (e) {
+        alert("JS Error: " + e.message);
+    }
+};
 
-    // Signup Button
-    document.getElementById('btn-signup').addEventListener('click', async () => {
+window.doSignup = async function() {
+    try {
         const email = document.getElementById('auth-email').value;
         const password = document.getElementById('auth-password').value;
         const btn = document.getElementById('btn-signup');
@@ -103,24 +104,41 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
             alert("Account created successfully!");
             if (data.session) showMainApp(data.user.email);
+            else alert("Check your email to confirm.");
         }
 
         btn.innerText = "CREATE NEW ACCOUNT";
         btn.disabled = false;
-    });
+    } catch (e) {
+        alert("JS Error: " + e.message);
+    }
+};
 
-    // Logout Button
-    window.handleLogout = async function() {
-        await supabaseClient.auth.signOut();
-        showAuthScreen();
-    };
+window.handleLogout = async function() {
+    await supabaseClient.auth.signOut();
+    showAuthScreen();
+};
 
-    // Run the session check
+// --- INITIALIZATION ---
+async function checkUserSession() {
+    try {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session) {
+            showMainApp(session.user.email);
+        } else {
+            showAuthScreen();
+        }
+    } catch (e) {
+        console.log("Session check error: ", e);
+    }
+}
+
+// --- OTHER BUTTONS ---
+window.buyCrypto = function() {
+    alert("Backend not connected yet! We will connect this to Quidax soon.");
+};
+
+// Run session check when script loads
+document.addEventListener('DOMContentLoaded', () => {
     checkUserSession();
-
-    // 3. Handle the Buy Crypto Button
-    document.getElementById('btn-buy-crypto').addEventListener('click', async () => {
-        alert("Backend not connected yet! We will connect this to Quidax soon.");
-    });
-
 });
