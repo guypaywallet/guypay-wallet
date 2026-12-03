@@ -100,23 +100,23 @@
         async function fetchLivePrices() {
             const container = document.getElementById('crypto-prices');
             try {
-                // Using Binance's free public API for live prices
-                const res = await fetch('https://api.binance.com/api/v3/ticker/24hr?symbols=["USDTBUSD","BNBUSDT","TRXUSDT","TONUSDT","ARBUSDT"]');
+                // Using CoinGecko's free public API (Allows GitHub Pages)
+                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether,binancecoin,tron,the-open-network,arbitrum&vs_currencies=usd&include_24hr_change=true');
                 const data = await res.json();
                 
                 const coinData = [
-                    { name: 'USDT', symbol: 'USDT', color: '#26a17b' },
-                    { name: 'BNB', symbol: 'BNBUSDT', color: '#f3ba2f' },
-                    { name: 'TRX', symbol: 'TRXUSDT', color: '#ff060a' },
-                    { name: 'TON', symbol: 'TONUSDT', color: '#0088cc' },
-                    { name: 'ARB', symbol: 'ARBUSDT', color: '#28a0f0' }
+                    { name: 'USDT', id: 'tether', color: '#26a17b' },
+                    { name: 'BNB', id: 'binancecoin', color: '#f3ba2f' },
+                    { name: 'TRX', id: 'tron', color: '#ff060a' },
+                    { name: 'TON', id: 'the-open-network', color: '#0088cc' },
+                    { name: 'ARB', id: 'arbitrum', color: '#28a0f0' }
                 ];
 
                 let html = '';
                 coinData.forEach(coin => {
-                    let priceData = data.find(d => d.symbol === coin.symbol);
-                    let price = priceData ? parseFloat(priceData.lastPrice).toFixed(2) : '---';
-                    let change = priceData ? parseFloat(priceData.priceChangePercent).toFixed(2) : '0.00';
+                    let coinInfo = data[coin.id];
+                    let price = coinInfo ? coinInfo.usd.toFixed(2) : '---';
+                    let change = coinInfo ? coinInfo.usd_24h_change.toFixed(2) : '0.00';
                     let isUp = change >= 0;
                     
                     html += `
@@ -138,6 +138,7 @@
                 container.innerHTML = html;
             } catch (e) {
                 container.innerHTML = '<div class="loading-text" style="color: var(--red);">Failed to load prices. Check connection.</div>';
+                console.error(e);
             }
         }
         fetchLivePrices();
