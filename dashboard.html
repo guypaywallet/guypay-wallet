@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#05080c">
+    <title>GuyPay Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+        <!-- HOME SCREEN -->
+        <main class="page-view active" id="home-screen">
+            <div class="header-text">
+                <h1>GuyPay Wallet</h1>
+                <p>Welcome back, Abubakar!</p>
+            </div>
+
+            <div class="balance-card">
+                <div class="balance-dot"></div>
+                <div class="balance-label">TOTAL BALANCE</div>
+                <div class="balance-row">
+                    <div class="balance-value">0.00</div>
+                    <div class="balance-token">NGN</div>
+                </div>
+                <button class="start-mining-btn" style="margin-top: 15px;" onclick="showScreen('deposit-screen')">+ ADD MONEY</button>
+            </div>
+
+            <div class="full-page-header" style="margin-top: 25px;">⚡ SERVICES</div>
+            <div class="interactive-grid">
+                <button class="action-tile" onclick="showScreen('buy-screen')">
+                    <div class="action-tile-icon">₿</div>
+                    <div><div class="action-tile-title">Buy Crypto</div><div class="action-tile-sub">Instant USDT/BTC</div></div>
+                </button>
+                <button class="action-tile" onclick="showScreen('airtime-screen')">
+                    <div class="action-tile-icon">📱</div>
+                    <div><div class="action-tile-title">Airtime</div><div class="action-tile-sub">MTN, Airtel, Glo</div></div>
+                </button>
+                <button class="action-tile" onclick="showScreen('data-screen')">
+                    <div class="action-tile-icon">🌐</div>
+                    <div><div class="action-tile-title">Data</div><div class="action-tile-sub">SME & Corporate</div></div>
+                </button>
+                <button class="action-tile" onclick="showScreen('history-screen')">
+                    <div class="action-tile-icon">🧾</div>
+                    <div><div class="action-tile-title">History</div><div class="action-tile-sub">View receipts</div></div>
+                </button>
+            </div>
+        </main>
+
+        <!-- DEPOSIT SCREEN -->
+        <main class="page-view" id="deposit-screen">
+            <div class="full-page-header">💰 FUND WALLET</div>
+            <div class="task-card" style="padding: 20px;">
+                <p style="color:var(--muted); font-size: 12px;">Account Number</p>
+                <p style="font-weight: 900; font-size: 24px; color: var(--cyan);">Loading...</p>
+            </div>
+            <button onclick="showScreen('home-screen')" class="full-action-btn">BACK</button>
+        </main>
+
+        <!-- OTHER SCREENS -->
+        <main class="page-view" id="buy-screen">
+            <div class="full-page-header">₿ BUY CRYPTO</div>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel">BACK</button>
+        </main>
+        
+        <main class="page-view" id="airtime-screen">
+            <div class="full-page-header">📱 BUY AIRTIME</div>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel">BACK</button>
+        </main>
+
+        <main class="page-view" id="data-screen">
+            <div class="full-page-header">🌐 BUY DATA</div>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel">BACK</button>
+        </main>
+
+        <main class="page-view" id="history-screen">
+            <div class="full-page-header">🕒 HISTORY</div>
+            <button onclick="showScreen('home-screen')" class="prompt-btn-cancel">BACK</button>
+        </main>
+    </div>
+
+    <!-- BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" onclick="showScreen('home-screen')"><span class="nav-icon">🏠</span>Home</button>
+        <button class="nav-item" onclick="showScreen('airtime-screen')"><span class="nav-icon">📱</span>Airtime</button>
+        <button class="nav-item" onclick="showScreen('history-screen')"><span class="nav-icon">🕒</span>History</button>
+        <button class="nav-item" onclick="showScreen('profile-screen')"><span class="nav-icon">👤</span>Profile</button>
+    </nav>
+
+    <!-- SIMPLE SCRIPT FOR NAVIGATION -->
+    <script>
+        function showScreen(screenId) {
+            document.querySelectorAll('.page-view').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
