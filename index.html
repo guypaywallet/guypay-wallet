@@ -2,10 +2,23 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>GuyPay Wallet - Instant Crypto, Airtime & Data</title>
+    
+    <!-- SEO & SOCIAL SHARING TAGS -->
+    <meta name="description" content="The fastest way to buy USDT, top up airtime, and get data in Nigeria. Safe, instant, and built for you.">
+    <meta property="og:title" content="GuyPay Wallet - Your All-in-One Crypto & Digital Wallet">
+    <meta property="og:description" content="Buy USDT, top up airtime, and get data instantly.">
+    <meta property="og:type" content="website">
+    <meta name="theme-color" content="#05080c">
+
     <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="style.css">
+    
+    <style>
+        /* Added to prevent layout shift when download button appears */
+        .hero-actions { min-height: 60px; display: flex; gap: 15px; flex-wrap: wrap; }
+    </style>
 </head>
 <body class="landing-body">
 
@@ -14,7 +27,8 @@
         <div class="logo">GuyPay <span>Wallet</span></div>
         <div class="header-buttons">
             <a href="app.html" class="btn-login">Log In</a>
-            <a href="app.html" class="btn-register">Register</a>
+            <!-- FIX: Added ?mode=register so app.html knows to show the signup form -->
+            <a href="app.html?mode=register" class="btn-register">Register</a>
         </div>
     </header>
 
@@ -25,7 +39,7 @@
             <p>The fastest way to buy USDT, top up airtime, and get data in Nigeria. Safe, instant, and built for you.</p>
             
             <div class="hero-actions">
-                <a href="app.html" class="hero-btn">Create Free Account</a>
+                <a href="app.html?mode=register" class="hero-btn">Create Free Account</a>
                 
                 <!-- The Download Button (Hidden by default) -->
                 <button id="download-btn" class="download-btn" style="display: none;">
@@ -45,7 +59,6 @@
     <section class="features-section">
         <h2>Live Market Prices</h2>
         <div class="crypto-list" id="crypto-prices">
-            <!-- Live prices will be loaded here by JavaScript -->
             <div class="loading-text">Loading live prices...</div>
         </div>
     </section>
@@ -97,54 +110,84 @@
 
     <!-- FOOTER -->
     <footer class="landing-footer">
-        <p>© 2024 GuyPay Wallet. All rights reserved.</p>
+        <p>© <span id="year"></span> GuyPay Wallet. All rights reserved.</p>
         <p>Built for the Nigerian Market.</p>
     </footer>
 
     <!-- SCRIPT TO FETCH LIVE PRICES & PWA INSTALL -->
     <script>
-        // --- 1. FETCH LIVE PRICES ---
+        // --- 0. DYNAMIC YEAR ---
+        document.getElementById('year').innerText = new Date().getFullYear();
+
+        // --- 1. FETCH LIVE PRICES WITH CACHING ---
         async function fetchLivePrices() {
             const container = document.getElementById('crypto-prices');
+            const cacheKey = 'guypay_market_cache';
+            const cacheTimeKey = 'guypay_market_cache_time';
+            const cacheDuration = 5 * 60 * 1000; // 5 minutes in milliseconds
+
+            // Check if we have valid cached data
+            const cachedData = localStorage.getItem(cacheKey);
+            const cachedTime = localStorage.getItem(cacheTimeKey);
+            
+            if (cachedData && cachedTime && (Date.now() - cachedTime < cacheDuration)) {
+                renderPrices(JSON.parse(cachedData), container);
+                return;
+            }
+
+            // If no cache, fetch from API
             try {
                 const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=tether,binancecoin,tron,the-open-network,arbitrum&vs_currencies=usd&include_24hr_change=true');
                 const data = await res.json();
                 
-                const coinData = [
-                    { name: 'USDT', id: 'tether', color: '#26a17b' },
-                    { name: 'BNB', id: 'binancecoin', color: '#f3ba2f' },
-                    { name: 'TRX', id: 'tron', color: '#ff060a' },
-                    { name: 'TON', id: 'the-open-network', color: '#0088cc' },
-                    { name: 'ARB', id: 'arbitrum', color: '#28a0f0' }
-                ];
+                // Save to cache
+                localStorage.setItem(cacheKey, JSON.stringify(data));
+                localStorage.setItem(cacheTimeKey, Date.now());
 
-                let html = '';
-                coinData.forEach(coin => {
-                    let coinInfo = data[coin.id];
-                    let price = coinInfo ? coinInfo.usd.toFixed(2) : '---';
-                    let change = coinInfo ? coinInfo.usd_24h_change.toFixed(2) : '0.00';
-                    let isUp = change >= 0;
-                    
-                    html += `
-                        <div class="crypto-row">
-                            <div class="crypto-left">
-                                <div class="crypto-icon" style="background: ${coin.color}20; color: ${coin.color}; border: 1px solid ${coin.color}40;">${coin.name[0]}</div>
-                                <div>
-                                    <div class="crypto-name">${coin.name}</div>
-                                    <div class="crypto-sub">Crypto</div>
-                                </div>
-                            </div>
-                            <div class="crypto-right">
-                                <div class="crypto-price">$${price}</div>
-                                <div class="crypto-change ${isUp ? 'up' : 'down'}">${isUp ? '+' : ''}${change}%</div>
+                renderPrices(data, container);
+            } catch (e) {
+                // If API fails, try to show old cache anyway, else show error
+                if (cachedData) {
+                    renderPrices(JSON.parse(cachedData), container);
+                } else {
+                    container.innerHTML = '<div class="loading-text" style="color: var(--red);">Failed to load prices. Check connection.</div>';
+                }
+            }
+        }
+
+        function renderPrices(data, container) {
+            const coinData = [
+                { name: 'USDT', id: 'tether', color: '#26a17b' },
+                { name: 'BNB', id: 'binancecoin', color: '#f3ba2f' },
+                { name: 'TRX', id: 'tron', color: '#ff060a' },
+                { name: 'TON', id: 'the-open-network', color: '#0088cc' },
+                { name: 'ARB', id: 'arbitrum', color: '#28a0f0' }
+            ];
+
+            let html = '';
+            coinData.forEach(coin => {
+                let coinInfo = data[coin.id];
+                let price = coinInfo ? coinInfo.usd.toFixed(2) : '---';
+                let change = coinInfo ? coinInfo.usd_24h_change.toFixed(2) : '0.00';
+                let isUp = change >= 0;
+                
+                html += `
+                    <div class="crypto-row">
+                        <div class="crypto-left">
+                            <div class="crypto-icon" style="background: ${coin.color}20; color: ${coin.color}; border: 1px solid ${coin.color}40;">${coin.name[0]}</div>
+                            <div>
+                                <div class="crypto-name">${coin.name}</div>
+                                <div class="crypto-sub">Crypto</div>
                             </div>
                         </div>
-                    `;
-                });
-                container.innerHTML = html;
-            } catch (e) {
-                container.innerHTML = '<div class="loading-text" style="color: var(--red);">Failed to load prices. Check connection.</div>';
-            }
+                        <div class="crypto-right">
+                            <div class="crypto-price">$${price}</div>
+                            <div class="crypto-change ${isUp ? 'up' : 'down'}">${isUp ? '+' : ''}${change}%</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
         }
         fetchLivePrices();
 
@@ -171,6 +214,7 @@
                 }
                 deferredPrompt = null;
             } else {
+                // Fallback for iOS/Safari where beforeinstallprompt doesn't fire
                 alert("To install GuyPay: Tap the Share button (or three dots) at the top of your browser and select 'Add to Home Screen'.");
             }
         });
