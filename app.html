@@ -318,7 +318,8 @@
 
 <script>
 const SUPABASE_URL = "https://ueizwpxulomgmqqpvdsj.supabase.co";
-const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMT";
+// UPDATED: Added the missing "F" at the end of the key
+const SUPABASE_KEY = "sb_publishable_8KeUWdv6hCRDw4J5vPeGkA_jLHsyMTF";
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentUser = null;
@@ -504,7 +505,7 @@ function getCryptoPurchaseDetails(){
     if(!Number.isFinite(amount)||amount<1500)throw new Error("Minimum purchase amount is ₦1,500.");
     if(!address)throw new Error("Please enter your destination wallet address.");
     
-    // NEW: ADDRESS FORMAT VALIDATION
+    // ADDRESS FORMAT VALIDATION
     const pattern = ADDRESS_PATTERNS[network];
     if (pattern && !pattern.test(address)) {
         throw new Error(`Invalid address format for ${NETWORK_NAMES[network]}. Please double-check and paste the correct wallet address.`);
@@ -902,7 +903,7 @@ async function checkSession(){
             }
             await showMainApp(user);
         }else{
-            // NEW: Check if URL says ?mode=register (from landing page)
+            // Check if URL says ?mode=register (from landing page)
             const urlParams = new URLSearchParams(window.location.search);
             if (urlParams.get('mode') === 'register') {
                 showAuthPage('register-screen');
